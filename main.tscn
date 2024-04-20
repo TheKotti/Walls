@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://k2gcskgc6dbt"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_f3n07"]
+[ext_resource type="Texture2D" uid="uid://c6cuksclgox0f" path="res://assets/background.png" id="2_5rvea"]
+[ext_resource type="Script" path="res://SubViewport.gd" id="3_8dsix"]
+[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="3_ru8bd"]
+[ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://player.tscn" id="4_llabj"]
+[ext_resource type="PackedScene" uid="uid://oo7775mfdh48" path="res://dungeon.tscn" id="4_n0cwh"]
+
+[node name="Main" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_f3n07")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5rvea")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="CenterContainer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+script = ExtResource("3_8dsix")
+
+[node name="Dungeon" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("4_n0cwh")]
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+visible = false
+texture = ExtResource("3_ru8bd")
+centered = false
+
+[node name="Dungeon" parent="." instance=ExtResource("4_n0cwh")]
+position = Vector2(640, 300)
+
+[node name="Player" parent="." instance=ExtResource("4_llabj")]
+position = Vector2(960, 540)

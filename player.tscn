@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://cr7hhlh65eliq"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_0t43w"]
+[ext_resource type="Texture2D" uid="uid://cwsyoitgekyum" path="res://assets/Characters-32x32.png" id="1_517kx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsy8l"]
+atlas = ExtResource("1_517kx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01d7f"]
+atlas = ExtResource("1_517kx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0ius"]
+atlas = ExtResource("1_517kx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvmdg"]
+atlas = ExtResource("1_517kx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8tba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsy8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01d7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0ius")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvmdg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iojqg"]
+radius = 7.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_he3ls"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_0t43w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_u8tba")
+animation = &"idle"
+
+[node name="WallCollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_iojqg")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(14, 0)
+shape = SubResource("CircleShape2D_he3ls")
+
+[node name="CameraMoverArea" type="Area2D" parent="."]
+scale = Vector2(3.595, 3.595)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraMoverArea"]
+shape = SubResource("CircleShape2D_he3ls")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[connection signal="area_entered" from="CameraMoverArea" to="." method="_on_camera_mover_area_area_entered"]
