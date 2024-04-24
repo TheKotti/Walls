@@ -50,14 +50,3 @@ limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 script = ExtResource("6_xbxi6")
-
-[node name="RealDungeon" parent="." instance=ExtResource("4_n0cwh")]
-visible = false
-position = Vector2(640, 300)
-
-[node name="RealPlayer" parent="." instance=ExtResource("4_llabj")]
-visible = false
-modulate = Color(0.517647, 1, 1, 0.52549)
-position = Vector2(960, 540)
-collision_layer = 256
-collision_mask = 256

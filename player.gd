@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const BASE_SPEED = 400.0
+const BASE_SPEED = 300.0
 
 var last_direction = Vector2.RIGHT
 var animated_sprite : AnimatedSprite2D
@@ -53,19 +53,19 @@ func update_animation():
 			interaction_area.position = Vector2(0, 12)
 		
 		# Set animation while moving
-#		if direction.x != 0:
-#			animated_sprite.play("walk_right")
-#		elif direction.y < 0:
-#			animated_sprite.play("walk_up")
-#		elif direction.y > 0:
-#			animated_sprite.play("walk_down")
-#	else:	
-#		if last_direction.x != 0:
-#			animated_sprite.play("idle_right")
-#		elif last_direction.y < 0:
-#			animated_sprite.play("idle_up")
-#		elif last_direction.y > 0:
-#			animated_sprite.play("idle_down")
+		if direction.x != 0:
+			animated_sprite.play("walk_right")
+		elif direction.y < 0:
+			animated_sprite.play("walk_up")
+		elif direction.y > 0:
+			animated_sprite.play("walk_down")
+	else:	
+		if last_direction.x != 0:
+			animated_sprite.play("idle_right")
+		elif last_direction.y < 0:
+			animated_sprite.play("idle_up")
+		elif last_direction.y > 0:
+			animated_sprite.play("idle_down")
 			
 	# Flip right facing sprite to left if needed		
 	animated_sprite.flip_h = last_direction.x < 0
@@ -79,15 +79,11 @@ func _on_camera_mover_area_area_entered(area):
 		
 	elif area.is_in_group('DungeonExit'):
 		if self.name == 'VisiblePlayer':
-			print('exiting')
-			print(Global.last_room)
-			#self.visible = !self.visible
-			var asd = self.get_parent()
-			print(Global.camera.position)
-			self.reparent(Global.main_node)
-			self.global_position += Vector2(640,300)
 			
-			print(asd)
+			var magic_vector = Vector2(960,540)
+			
+			self.reparent(Global.main_node)
+			self.global_position += magic_vector - Global.last_room.position
 
 		if Global.dungeon_revealed == false:
 			Global.dungeon_revealed = true
