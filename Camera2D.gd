@@ -1,0 +1,32 @@
+extends Camera2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	Global.camera = self
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	#print(Global.last_room)
+	pass
+
+func set_limits(area: Area2D):
+	var rect_size = area.get_node('CollisionShape2D').get_shape().get_size()
+	var margin_size = 8
+	
+#	print(area.position)
+#	print(area.global_position)
+#	print(rect_size)
+#	print(area.transform)
+#	print(area.global_transform)
+	
+	var left = area.position.x - (rect_size.x + margin_size * 2) / 2
+	var top = area.position.y - (rect_size.y + margin_size * 2) / 2
+	var right = area.position.x + (rect_size.x + margin_size * 2)
+	var bottom = area.position.x + (rect_size.y + margin_size * 2)
+	
+	self.set_limit(SIDE_LEFT, left)
+	self.set_limit(SIDE_TOP, top)
+	self.set_limit(SIDE_RIGHT, right)
+	self.set_limit(SIDE_BOTTOM, bottom)
