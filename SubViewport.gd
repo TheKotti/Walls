@@ -3,6 +3,7 @@ extends SubViewport
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	Global.subviewport = self
 	
 	# Make the area surrounding the playable area transparent and allow mouse passthrough
 	var viewport_corners = get_viewport_corners()

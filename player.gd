@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 const BASE_SPEED = 300.0
 
+var is_inbounds = true
+
 var last_direction = Vector2.RIGHT
 var animated_sprite : AnimatedSprite2D
 var interaction_area : Area2D
@@ -74,29 +76,42 @@ func update_animation():
 func _on_camera_mover_area_area_entered(area):
 	if area.is_in_group('Room'):
 		Global.last_room = area
+				
+	elif area.is_in_group('DungeonExit') && is_inbounds:
+		print("going out")
+		is_inbounds = false
+		var magic_vector = Vector2(960,540)
 		
+		self.reparent(Global.main_node)
+		self.global_position += magic_vector - Global.last_room.position
 		
+		var gateways = get_tree().get_nodes_in_group("DungeonGateway")
+		print(gateways)
 		
-	elif area.is_in_group('DungeonExit'):
-		if self.name == 'VisiblePlayer':
-			
-			var magic_vector = Vector2(960,540)
-			
-			self.reparent(Global.main_node)
-			self.global_position += magic_vector - Global.last_room.position
+		for gateway in gateways:
+			gateway.reparent(Global.main_node)
+			gateway.global_position += (magic_vector - Global.last_room.position)
+
 
 		if Global.dungeon_revealed == false:
 			Global.dungeon_revealed = true
 			#DisplayServer.window_set_mouse_passthrough([])
 			#Global.main_node.flash_darkness()
-
-var clicked = false
-
-func _input(event):
-	if event is InputEventKey && event.keycode == KEY_H && !clicked:
 			
-		if self.name == 'VisiblePlayer':
-			self.reparent(Global.main_node)
-			var fix_vector = Vector2(640,300)
-			self.position += fix_vector
-			clicked = true
+	elif area.is_in_group('DungeonEntrance') && !is_inbounds:
+		print("coming in")
+		is_inbounds = true
+		var magic_vector = Vector2(960,540)
+#
+		self.reparent(Global.subviewport)
+		self.global_position -= magic_vector - Global.last_room.position
+
+		var gateways = get_tree().get_nodes_in_group("DungeonGateway")
+		print(gateways)
+		
+		for gateway in gateways:
+			gateway.reparent(Global.subviewport)
+			gateway.global_position -= (magic_vector - Global.last_room.position)
+		
+
+	#print(self.get_parent())
