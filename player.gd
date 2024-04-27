@@ -22,13 +22,14 @@ func _physics_process(delta):
 func use_pickaxe():
 	print('PICKAXING')
 	var areas = interaction_area.get_overlapping_areas()
+	print(areas)
 	for area in areas:
-		if (area.name == 'BreakArea'):
-			area.get_parent().queue_free()
+		if (area.is_in_group('BreakArea')):
+			area.destroy()
 
-#func _input(event):
-	#if event.is_action_pressed('ui_select') and Global.has_pickaxe:
-	#	use_pickaxe()
+func _input(event):
+	if event.is_action_pressed('ui_select') and Global.has_pickaxe:
+		use_pickaxe()
 
 func update_animation():
 	#print(self.name + ' ' + JSON.stringify(self.position))
@@ -45,13 +46,13 @@ func update_animation():
 		
 		# Move interaction area to be in front of the character
 		if last_direction.x > 0:
-			interaction_area.position = Vector2(8, 0)
+			interaction_area.position = Vector2(11, 0)
 		elif last_direction.x < 0:
-			interaction_area.position = Vector2(-8, 0)
+			interaction_area.position = Vector2(-11, 0)
 		elif last_direction.y < 0:
-			interaction_area.position = Vector2(0, -4)
+			interaction_area.position = Vector2(0, -11)
 		elif last_direction.y > 0:
-			interaction_area.position = Vector2(0, 12)
+			interaction_area.position = Vector2(0, 11)
 		
 		# Set animation while moving
 		if direction.x != 0:
@@ -89,8 +90,9 @@ func _on_camera_mover_area_area_entered(area):
 		# Create temporary duplicate dungeon and move it to main
 		var dungeon = Global.main_node.get_node('%VisibleDungeon')
 		var temp_dungeon = dungeon.duplicate()
+		
 		temp_dungeon.global_position += (magic_vector - Global.last_room.position)
-		temp_dungeon.visible = false
+		#temp_dungeon.visible = false
 		Global.main_node.add_child(temp_dungeon)
 		Global.temp_dungeon = temp_dungeon
 		

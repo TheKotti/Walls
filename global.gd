@@ -10,6 +10,8 @@ var visible_player: CharacterBody2D
 var temp_dungeon: Node2D
 
 var dungeon_revealed = false
+var has_pickaxe = false
+var deleted_things: Array[String] = []
 
 var last_room: Area2D:
 	get:
