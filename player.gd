@@ -31,7 +31,6 @@ func use_pickaxe():
 	#	use_pickaxe()
 
 func update_animation():
-#	if self.name == 'VisiblePlayer':
 	#print(self.name + ' ' + JSON.stringify(self.position))
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -74,25 +73,28 @@ func update_animation():
 	
 
 func _on_camera_mover_area_area_entered(area):
-	if area.is_in_group('Room'):
+	var magic_vector = Vector2(960,540)
+	
+	if area.is_in_group('Room') && is_inbounds:
 		Global.last_room = area
 				
 	elif area.is_in_group('DungeonExit') && is_inbounds:
 		print("going out")
 		is_inbounds = false
-		var magic_vector = Vector2(960,540)
 		
+		# Move self to main node
 		self.reparent(Global.main_node)
 		self.global_position += magic_vector - Global.last_room.position
 		
-		var gateways = get_tree().get_nodes_in_group("DungeonGateway")
-		print(gateways)
+		# Create temporary duplicate dungeon and move it to main
+		var dungeon = Global.main_node.get_node('%VisibleDungeon')
+		var temp_dungeon = dungeon.duplicate()
+		temp_dungeon.global_position += (magic_vector - Global.last_room.position)
+		temp_dungeon.visible = false
+		Global.main_node.add_child(temp_dungeon)
+		Global.temp_dungeon = temp_dungeon
 		
-		for gateway in gateways:
-			gateway.reparent(Global.main_node)
-			gateway.global_position += (magic_vector - Global.last_room.position)
-
-
+		# Disable mouse passthrough
 		if Global.dungeon_revealed == false:
 			Global.dungeon_revealed = true
 			#DisplayServer.window_set_mouse_passthrough([])
@@ -101,17 +103,13 @@ func _on_camera_mover_area_area_entered(area):
 	elif area.is_in_group('DungeonEntrance') && !is_inbounds:
 		print("coming in")
 		is_inbounds = true
-		var magic_vector = Vector2(960,540)
-#
+		
+		# Delete temporary fake dungeon
+		var dungeon = Global.main_node.get_node('%VisibleDungeon')
+		Global.temp_dungeon.queue_free()
+		
+		# Move self to subviewport
 		self.reparent(Global.subviewport)
 		self.global_position -= magic_vector - Global.last_room.position
-
-		var gateways = get_tree().get_nodes_in_group("DungeonGateway")
-		print(gateways)
-		
-		for gateway in gateways:
-			gateway.reparent(Global.subviewport)
-			gateway.global_position -= (magic_vector - Global.last_room.position)
-		
 
 	#print(self.get_parent())

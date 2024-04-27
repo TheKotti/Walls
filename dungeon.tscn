@@ -1,11 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://oo7775mfdh48"]
+[gd_scene load_steps=11 format=3 uid="uid://oo7775mfdh48"]
 
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="1_6r630"]
 [ext_resource type="Script" path="res://dungeon.gd" id="1_o4hwb"]
 [ext_resource type="Texture2D" uid="uid://cegya7aqqxo4t" path="res://assets/doomland16.png" id="2_04a71"]
 [ext_resource type="Script" path="res://Room.gd" id="3_4506q"]
 [ext_resource type="Script" path="res://DungeonGateway.gd" id="5_yhsvc"]
-[ext_resource type="Texture2D" uid="uid://d4cratcgq5twi" path="res://assets/items/item1BIT_gem.png" id="6_7cqe2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_828uc"]
 texture = ExtResource("2_04a71")
@@ -181,15 +180,6 @@ script = ExtResource("3_4506q")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Room3"]
 shape = SubResource("RectangleShape2D_bvkhu")
 
-[node name="DungeonExit" type="Area2D" parent="."]
-position = Vector2(944, 464)
-rotation = 1.5708
-scale = Vector2(1, 4)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DungeonExit"]
-scale = Vector2(1, 1.39815)
-shape = SubResource("RectangleShape2D_4s3w5")
-
 [node name="DungeonGateway" type="Node2D" parent="."]
 position = Vector2(624, 736)
 script = ExtResource("5_yhsvc")
@@ -211,5 +201,24 @@ scale = Vector2(1, 1.39815)
 shape = SubResource("RectangleShape2D_4s3w5")
 debug_color = Color(0.952941, 0, 0.54902, 0.419608)
 
-[node name="Sprite2D" type="Sprite2D" parent="DungeonGateway"]
-texture = ExtResource("6_7cqe2")
+[node name="DungeonGateway2" type="Node2D" parent="."]
+position = Vector2(944, 464)
+rotation = 1.5708
+script = ExtResource("5_yhsvc")
+
+[node name="Exit" type="Area2D" parent="DungeonGateway2"]
+position = Vector2(8, 0)
+scale = Vector2(0.5, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DungeonGateway2/Exit"]
+scale = Vector2(1, 1.39815)
+shape = SubResource("RectangleShape2D_4s3w5")
+
+[node name="Entrance" type="Area2D" parent="DungeonGateway2"]
+position = Vector2(-8, 0)
+scale = Vector2(0.5, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DungeonGateway2/Entrance"]
+scale = Vector2(1, 1.39815)
+shape = SubResource("RectangleShape2D_4s3w5")
+debug_color = Color(0.952941, 0, 0.54902, 0.419608)

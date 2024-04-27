@@ -7,6 +7,7 @@ var camera: Camera2D
 var main_node: Node2D
 var subviewport: SubViewport
 var visible_player: CharacterBody2D
+var temp_dungeon: Node2D
 
 var dungeon_revealed = false
 

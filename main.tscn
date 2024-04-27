@@ -35,6 +35,7 @@ z_index = 1
 position = Vector2(320, 240)
 
 [node name="VisibleDungeon" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("4_n0cwh")]
+unique_name_in_owner = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
 visible = false

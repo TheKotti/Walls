@@ -1,29 +1,12 @@
-[gd_scene load_steps=31 format=3 uid="uid://cr7hhlh65eliq"]
+[gd_scene load_steps=26 format=3 uid="uid://cr7hhlh65eliq"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_0t43w"]
-[ext_resource type="Texture2D" uid="uid://cwsyoitgekyum" path="res://assets/Characters-32x32.png" id="1_517kx"]
 [ext_resource type="Texture2D" uid="uid://l8ol1o128puq" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle D.png" id="2_bu7n4"]
 [ext_resource type="Texture2D" uid="uid://n50jkk8t62fs" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle R.png" id="4_gytlg"]
 [ext_resource type="Texture2D" uid="uid://cybufqr8jqmte" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle U.png" id="5_f2u11"]
 [ext_resource type="Texture2D" uid="uid://bafx2776k0p1c" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk D.png" id="6_lr5es"]
 [ext_resource type="Texture2D" uid="uid://c1n586yn75bwe" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk R.png" id="7_8spay"]
 [ext_resource type="Texture2D" uid="uid://4sw56jawkqk7" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk U.png" id="8_nayty"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bsy8l"]
-atlas = ExtResource("1_517kx")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_01d7f"]
-atlas = ExtResource("1_517kx")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n0ius"]
-atlas = ExtResource("1_517kx")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hvmdg"]
-atlas = ExtResource("1_517kx")
-region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urrla"]
 atlas = ExtResource("2_bu7n4")
@@ -87,23 +70,6 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u8tba"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bsy8l")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_01d7f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n0ius")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hvmdg")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_urrla")
@@ -194,7 +160,7 @@ script = ExtResource("1_0t43w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_u8tba")
-animation = &"walk_down"
+animation = &"idle_down"
 autoplay = "idle_down"
 speed_scale = 2.0
 
