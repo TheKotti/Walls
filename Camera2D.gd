@@ -16,15 +16,14 @@ func set_limits(area: Area2D):
 	var margin_size = 8
 	
 #	print(area.position)
-#	print(area.global_position)
 #	print(rect_size)
 #	print(area.transform)
-#	print(area.global_transform)
 	
 	var left = area.position.x - (rect_size.x + margin_size * 2) / 2
 	var top = area.position.y - (rect_size.y + margin_size * 2) / 2
-	var right = area.position.x + (rect_size.x + margin_size * 2)
-	var bottom = area.position.x + (rect_size.y + margin_size * 2)
+	var right = left + (rect_size.x + margin_size * 2)
+	var bottom = top + (rect_size.y + margin_size * 2)
+	
 	
 	self.set_limit(SIDE_LEFT, left)
 	self.set_limit(SIDE_TOP, top)
