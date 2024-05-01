@@ -70,6 +70,11 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u8tba"]
 animations = [{
+"frames": [],
+"loop": true,
+"name": &"hold_up_item",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_urrla")
@@ -160,7 +165,7 @@ script = ExtResource("1_0t43w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_u8tba")
-animation = &"idle_down"
+animation = &"hold_up_item"
 autoplay = "idle_down"
 speed_scale = 2.0
 

@@ -12,8 +12,6 @@ func _ready():
 	animated_sprite = $AnimatedSprite2D
 	interaction_area = $InteractionArea
 	add_to_group("Player")
-	if self.name == 'VisiblePlayer':
-		Global.visible_player = self
 
 func _physics_process(delta):
 	update_animation()
@@ -92,7 +90,8 @@ func _on_camera_mover_area_area_entered(area):
 		var temp_dungeon = dungeon.duplicate()
 		
 		temp_dungeon.global_position += (magic_vector - Global.last_room.position)
-		#temp_dungeon.visible = false
+		if !Global.show_dungeon_when_oob:
+			temp_dungeon.visible = false
 		Global.main_node.add_child(temp_dungeon)
 		Global.temp_dungeon = temp_dungeon
 		

@@ -14,8 +14,6 @@ func _ready():
 
 func _process(delta):
 	pass
-#	if Global.visible_player:
-#		print(Global.visible_player.global_position)
 
 func _input(event):
 	if  event is InputEventKey and event.keycode == KEY_ESCAPE:
