@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://cv51chbdnxt60"]
+
+[ext_resource type="Script" path="res://scenes/Main/DungeonLevel.gd" id="1_2ae4h"]
+[ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_8ir66"]
+[ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_g06y4"]
+[ext_resource type="PackedScene" uid="uid://oo7775mfdh48" path="res://scenes/Dungeon/dungeon.tscn" id="4_jhvi7"]
+[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_vl5k0"]
+[ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_1je1g"]
+
+[node name="DungeonLevel" type="Node2D"]
+script = ExtResource("1_2ae4h")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="CenterContainer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+script = ExtResource("2_8ir66")
+
+[node name="VisiblePlayer" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("3_g06y4")]
+z_index = 1
+position = Vector2(320, 240)
+
+[node name="VisibleDungeon" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("4_jhvi7")]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+visible = false
+texture = ExtResource("5_vl5k0")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 480
+limit_smoothed = true
+position_smoothing_speed = 8.0
+script = ExtResource("6_1je1g")
