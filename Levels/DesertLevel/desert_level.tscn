@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://dy7cyseaf8jck"]
+
+[ext_resource type="Script" path="res://scenes/Main/DungeonLevel.gd" id="1_6tql4"]
+[ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_smqss"]
+[ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_bpkxi"]
+[ext_resource type="PackedScene" uid="uid://dsg3wh2yu350k" path="res://scenes/Desert/desert.tscn" id="4_f7rrl"]
+[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_drf26"]
+[ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_iiqxq"]
+
+[node name="DesertLevel" type="Node2D"]
+script = ExtResource("1_6tql4")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="CenterContainer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+script = ExtResource("2_smqss")
+
+[node name="VisiblePlayer" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("3_bpkxi")]
+z_index = 1
+position = Vector2(320, 240)
+
+[node name="Desert" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("4_f7rrl")]
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+visible = false
+texture = ExtResource("5_drf26")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 480
+limit_smoothed = true
+position_smoothing_speed = 8.0
+script = ExtResource("6_iiqxq")

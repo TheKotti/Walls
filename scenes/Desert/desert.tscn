@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dsg3wh2yu350k"]
 
+[ext_resource type="Script" path="res://scenes/Desert/desert.gd" id="1_qinvo"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="1_wj1sn"]
 [ext_resource type="Texture2D" uid="uid://bv7fu4kox2565" path="res://assets/canaritiles.png" id="2_w5uju"]
-[ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_t8n38"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_shj8h"]
 texture = ExtResource("2_w5uju")
@@ -368,6 +368,7 @@ sources/2 = SubResource("TileSetAtlasSource_shj8h")
 size = Vector2(16, 9.5)
 
 [node name="Desert" type="Node2D"]
+script = ExtResource("1_qinvo")
 
 [node name="Smallsquare" type="Sprite2D" parent="."]
 position = Vector2(320, 240)
@@ -387,5 +388,4 @@ scale = Vector2(2, 2)
 position = Vector2(280, 68.75)
 shape = SubResource("RectangleShape2D_lat6u")
 
-[node name="Player" parent="." instance=ExtResource("3_t8n38")]
-position = Vector2(116, 254)
+[connection signal="body_entered" from="DungeonEntrance" to="." method="_on_dungeon_entrance_body_entered"]
