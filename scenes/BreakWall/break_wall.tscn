@@ -1,13 +1,13 @@
 [gd_scene load_steps=4 format=3 uid="uid://b8kl6t376jubf"]
 
-[ext_resource type="Script" path="res://BreakWall.gd" id="1_2y7pk"]
-[ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="2_18mxx"]
+[ext_resource type="Script" path="res://scenes/BreakWall/BreakWall.gd" id="1_eqc5d"]
+[ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="2_ym13o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52pg5"]
 size = Vector2(64, 160)
 
 [node name="Area2D" type="Area2D"]
-script = ExtResource("1_2y7pk")
+script = ExtResource("1_eqc5d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(32, 80)
@@ -17,7 +17,7 @@ shape = SubResource("RectangleShape2D_52pg5")
 texture_filter = 1
 position = Vector2(-32, -80)
 scale = Vector2(2, 2)
-tile_set = ExtResource("2_18mxx")
+tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 131072, 1, 65536, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262144, 131072, 1, 1, 196608, 1, 65537, 196608, 1, 131073, 196608, 1, 196609, 196608, 1, 262145, 196608, 1)
 
@@ -26,7 +26,7 @@ visible = false
 texture_filter = 1
 position = Vector2(-32, -80)
 scale = Vector2(2, 2)
-tile_set = ExtResource("2_18mxx")
+tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 131072, 1, 65536, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262144, 131072, 1, 1, 196608, 1, 65537, 196608, 1, 131073, 196608, 1, 196609, 196608, 1, 262145, 196608, 1)
 
@@ -35,6 +35,6 @@ visible = false
 texture_filter = 1
 position = Vector2(-32, -80)
 scale = Vector2(2, 2)
-tile_set = ExtResource("2_18mxx")
+tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 262144, 3, 65536, 393216, 3, 131072, 327680, 3, 196608, 393216, 3, 262144, 327680, 3, 1, 327680, 3, 65537, 262144, 3, 131073, 393216, 3, 196609, 327680, 3, 262145, 393216, 3)
