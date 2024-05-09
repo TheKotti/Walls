@@ -10,6 +10,8 @@ func _ready():
 	self.position_smoothing_enabled = true
 	if Global.main_node.name == 'MovingDungeonLevel':
 		self.position_smoothing_enabled = false
+	elif Global.main_node.name == 'StaircaseLevel':
+		self.position_smoothing_speed = 40
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
