@@ -14,15 +14,28 @@ var last_room: Area2D:
 	get:
 		return last_room
 	set(value):
+		#print(value.position)
 		last_room = value
-		camera.set_limits(value)
+		
+		if main_node.name == 'DungeonLevel':
+			camera.set_limits(value)
+			
+		elif main_node.name == 'MovingDungeonLevel':
+			var viewport_container: SubViewportContainer = main_node.find_child('SubViewportContainer')
+			var viewport: SubViewport = viewport_container.find_child('SubViewport')
+			var player = viewport.find_child('VisiblePlayer')
+			var dungeon = viewport.find_child('VisibleDungeon')
+			viewport_container.position = value.position + magic_vector
 
-# Progression related flags
+			camera.set_limits(value)
+
+# Progression related flags and such
+var magic_vector = Vector2(640, 300)
 var dungeon_revealed = false
 var has_pickaxe = false
 var deleted_things: Array[String] = []
 
-func _ready():	
+func _ready():
 	
 	# Lower all volume
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -30)
@@ -31,7 +44,6 @@ func _ready():
 	# Project settings -> Window/Advanced -> Transparency + per pixel transparency + borderless
 	get_viewport().transparent_bg = true
 
-
 func _input(event):
-	if  event is InputEventKey and event.keycode == KEY_ESCAPE:
+	if event is InputEventKey and event.keycode == KEY_ESCAPE:
 		get_tree().quit()

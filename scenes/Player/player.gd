@@ -5,8 +5,8 @@ const BASE_SPEED = 300.0
 var is_inbounds = true
 
 var last_direction = Vector2.RIGHT
-var animated_sprite : AnimatedSprite2D
-var interaction_area : Area2D
+var animated_sprite: AnimatedSprite2D
+var interaction_area: Area2D
 
 func _ready():
 	animated_sprite = $AnimatedSprite2D
@@ -46,7 +46,7 @@ func update_animation():
 		if last_direction.x > 0:
 			interaction_area.position = Vector2(11, 0)
 		elif last_direction.x < 0:
-			interaction_area.position = Vector2(-11, 0)
+			interaction_area.position = Vector2( - 11, 0)
 		elif last_direction.y < 0:
 			interaction_area.position = Vector2(0, -11)
 		elif last_direction.y > 0:
@@ -59,7 +59,7 @@ func update_animation():
 			animated_sprite.play("walk_up")
 		elif direction.y > 0:
 			animated_sprite.play("walk_down")
-	else:	
+	else:
 		if last_direction.x != 0:
 			animated_sprite.play("idle_right")
 		elif last_direction.y < 0:
@@ -69,11 +69,51 @@ func update_animation():
 			
 	# Flip right facing sprite to left if needed		
 	animated_sprite.flip_h = last_direction.x < 0
-	
 
 func _on_camera_mover_area_area_entered(area):
-	var magic_vector = Vector2(960,540)
-	
+	if Global.main_node.name == 'DungeonLevel':
+		handle_camera_dungeon(area)
+		
+	elif  Global.main_node.name == 'MovingDungeonLevel':
+		handle_camera_moving_dungeon(area)
+
+
+#############  CAMERA HANDLING  ################
+func handle_camera_moving_dungeon(area):
+		if area.is_in_group('Room') && is_inbounds:
+			Global.last_room = area
+			
+		elif area.is_in_group('DungeonExit') && is_inbounds:
+			print("going out")
+			is_inbounds = false
+			
+			# Move self to main node
+			self.reparent(Global.main_node)
+			self.global_position += Global.magic_vector
+			
+			# Create temporary duplicate dungeon and move it to main
+			var dungeon = Global.main_node.get_node('%VisibleDungeon')
+			var temp_dungeon = dungeon.duplicate()
+			
+			temp_dungeon.global_position += Global.magic_vector
+			if !Global.show_dungeon_when_oob:
+				temp_dungeon.visible = false
+			Global.main_node.add_child(temp_dungeon)
+			Global.temp_dungeon = temp_dungeon
+			
+		elif area.is_in_group('DungeonEntrance') && !is_inbounds:
+			print("coming in")
+			is_inbounds = true
+			
+			# Delete temporary fake dungeon
+			var dungeon = Global.main_node.get_node('%VisibleDungeon')
+			Global.temp_dungeon.queue_free()
+			
+			# Move self to subviewport
+			self.reparent(Global.subviewport)
+			self.global_position -= Global.magic_vector
+
+func handle_camera_dungeon(area):	
 	if area.is_in_group('Room') && is_inbounds:
 		Global.last_room = area
 				
@@ -83,13 +123,13 @@ func _on_camera_mover_area_area_entered(area):
 		
 		# Move self to main node
 		self.reparent(Global.main_node)
-		self.global_position += magic_vector - Global.last_room.position
+		self.global_position += Global.magic_vector - Global.last_room.position
 		
 		# Create temporary duplicate dungeon and move it to main
 		var dungeon = Global.main_node.get_node('%VisibleDungeon')
 		var temp_dungeon = dungeon.duplicate()
 		
-		temp_dungeon.global_position += (magic_vector - Global.last_room.position)
+		temp_dungeon.global_position += (Global.magic_vector - Global.last_room.position)
 		if !Global.show_dungeon_when_oob:
 			temp_dungeon.visible = false
 		Global.main_node.add_child(temp_dungeon)
@@ -111,6 +151,4 @@ func _on_camera_mover_area_area_entered(area):
 		
 		# Move self to subviewport
 		self.reparent(Global.subviewport)
-		self.global_position -= magic_vector - Global.last_room.position
-
-	#print(self.get_parent())
+		self.global_position -= Global.magic_vector - Global.last_room.position

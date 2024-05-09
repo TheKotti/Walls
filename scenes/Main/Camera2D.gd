@@ -8,6 +8,8 @@ func _ready():
 	# Prevent weird scrolling when launching the game
 	await get_tree().create_timer(0.1).timeout
 	self.position_smoothing_enabled = true
+	if Global.main_node.name == 'MovingDungeonLevel':
+		self.position_smoothing_enabled = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -22,8 +24,8 @@ func set_limits(area: Area2D):
 #	print(rect_size)
 #	print(area.transform)
 	
-	var left = area.position.x - (rect_size.x + margin_size * 2) / 2
-	var top = area.position.y - (rect_size.y + margin_size * 2) / 2
+	var left = area.position.x
+	var top = area.position.y
 	var right = left + (rect_size.x + margin_size * 2)
 	var bottom = top + (rect_size.y + margin_size * 2)
 	
