@@ -15,17 +15,42 @@ func _process(delta):
 
 func _on_level_1_exit_body_entered(body):
 	if body.is_in_group('Player'):
+		print('1->2')
 		floor = 2
-		$Level1.free()
+		$Level1.call_deferred("free")
 		$Level2.visible = true
 		var tilemap = $Level2/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
-
 func _on_level_2_exit_body_entered(body):
 	if body.is_in_group('Player'):
-		floor = 2
-		$Level2.free()
+		print('2->3')
+		floor = 3
+		$Level2.call_deferred("free")
 		$Level3.visible = true
 		var tilemap = $Level3/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
+
+func _on_level_3_exit_body_entered(body):
+	if body.is_in_group('Player'):
+		print('3->4')
+		floor = 4
+		$Level3.call_deferred("free")
+		$Level4.visible = true
+		var tilemap = $Level4/TileMap as TileMap
+		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
+
+func _on_level_4_exit_body_entered(body):
+	if body.is_in_group('Player'):
+		print('4->5')
+		floor = 5
+		$Level4.call_deferred("free")
+		$Level5.visible = true
+		var tilemap = $Level5/TileMap as TileMap
+		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
+
+func _on_level_5_exit_body_entered(body):
+	if body.is_in_group('Player'):
+		print('5->6')
+		floor = 6
+		$Level5.call_deferred("free")

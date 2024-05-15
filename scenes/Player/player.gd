@@ -71,7 +71,10 @@ func update_animation():
 	animated_sprite.flip_h = last_direction.x < 0
 
 func _on_camera_mover_area_area_entered(area):
-	if Global.main_node.name == 'DungeonLevel':
+	if Global.main_node.name == 'DesertLevel':
+		handle_camera_dungeon(area)
+		
+	elif Global.main_node.name == 'DungeonLevel':
 		handle_camera_dungeon(area)
 		
 	elif  Global.main_node.name == 'MovingDungeonLevel':
@@ -88,7 +91,8 @@ func handle_camera_moving_dungeon(area):
 			is_inbounds = false
 			
 			# Move self to main node
-			self.reparent(Global.main_node)
+			#self.reparent(Global.main_node)
+			self.call_deferred("reparent", Global.main_node)
 			self.global_position += Global.magic_vector
 			
 			# Create temporary duplicate dungeon and move it to main
@@ -98,7 +102,8 @@ func handle_camera_moving_dungeon(area):
 			temp_dungeon.global_position += Global.magic_vector
 			if !Global.show_dungeon_when_oob:
 				temp_dungeon.visible = false
-			Global.main_node.add_child(temp_dungeon)
+			#Global.main_node.add_child(temp_dungeon)
+			Global.main_node.call_deferred("add_child", temp_dungeon)
 			Global.temp_dungeon = temp_dungeon
 			
 		elif area.is_in_group('DungeonEntrance') && !is_inbounds:
@@ -110,7 +115,8 @@ func handle_camera_moving_dungeon(area):
 			Global.temp_dungeon.queue_free()
 			
 			# Move self to subviewport
-			self.reparent(Global.subviewport)
+			#self.reparent(Global.subviewport)
+			self.call_deferred("reparent", Global.subviewport)
 			self.global_position -= Global.magic_vector
 
 func handle_camera_dungeon(area):	
@@ -122,7 +128,8 @@ func handle_camera_dungeon(area):
 		is_inbounds = false
 		
 		# Move self to main node
-		self.reparent(Global.main_node)
+		#self.reparent(Global.main_node)
+		self.call_deferred("reparent", Global.main_node)
 		self.global_position += Global.magic_vector - Global.last_room.position
 		
 		# Create temporary duplicate dungeon and move it to main
@@ -132,7 +139,8 @@ func handle_camera_dungeon(area):
 		temp_dungeon.global_position += (Global.magic_vector - Global.last_room.position)
 		if !Global.show_dungeon_when_oob:
 			temp_dungeon.visible = false
-		Global.main_node.add_child(temp_dungeon)
+		#Global.main_node.add_child(temp_dungeon)
+		Global.main_node.call_deferred("add_child", temp_dungeon)
 		Global.temp_dungeon = temp_dungeon
 		
 		# Disable mouse passthrough
@@ -150,5 +158,6 @@ func handle_camera_dungeon(area):
 		Global.temp_dungeon.queue_free()
 		
 		# Move self to subviewport
-		self.reparent(Global.subviewport)
+		#self.reparent(Global.subviewport)
+		self.call_deferred("reparent", Global.subviewport)
 		self.global_position -= Global.magic_vector - Global.last_room.position

@@ -17,14 +17,13 @@ var last_room: Area2D:
 		#print(value.position)
 		last_room = value
 		
-		if main_node.name == 'DungeonLevel':
+		if main_node.name == 'DungeonLevel' || main_node.name == 'DesertLevel':
 			camera.set_limits(value)
 			
 		elif main_node.name == 'MovingDungeonLevel':
 			var viewport_container: SubViewportContainer = main_node.find_child('SubViewportContainer')
-			var viewport: SubViewport = viewport_container.find_child('SubViewport')
-			var player = viewport.find_child('VisiblePlayer')
-			var dungeon = viewport.find_child('VisibleDungeon')
+			var player = subviewport.find_child('VisiblePlayer')
+			var dungeon = subviewport.find_child('VisibleDungeon')
 			viewport_container.position = value.position + magic_vector
 
 			camera.set_limits(value)
