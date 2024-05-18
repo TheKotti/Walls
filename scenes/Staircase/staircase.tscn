@@ -16,7 +16,6 @@ position = Vector2(320, 240)
 texture = ExtResource("2_kbp6t")
 
 [node name="Level6" type="Node2D" parent="."]
-visible = false
 
 [node name="TileMap" type="TileMap" parent="Level6"]
 texture_filter = 1
@@ -33,7 +32,6 @@ position = Vector2(1288, -430)
 shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="Level5" type="Node2D" parent="."]
-visible = false
 
 [node name="TileMap" type="TileMap" parent="Level5"]
 texture_filter = 1
@@ -50,7 +48,6 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="Level4" type="Node2D" parent="."]
-visible = false
 
 [node name="TileMap" type="TileMap" parent="Level4"]
 texture_filter = 1
@@ -67,7 +64,6 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="Level3" type="Node2D" parent="."]
-visible = false
 
 [node name="TileMap" type="TileMap" parent="Level3"]
 texture_filter = 1
@@ -84,7 +80,6 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="Level2" type="Node2D" parent="."]
-visible = false
 
 [node name="TileMap" type="TileMap" parent="Level2"]
 texture_filter = 1

@@ -6,6 +6,11 @@ var viewport
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	viewport = self.get_viewport()
+	$Level2/TileMap.set_layer_enabled(0, false)
+	$Level3/TileMap.set_layer_enabled(0, false)
+	$Level4/TileMap.set_layer_enabled(0, false)
+	$Level5/TileMap.set_layer_enabled(0, false)
+	$Level6/TileMap.set_layer_enabled(0, false)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -17,9 +22,8 @@ func _on_level_1_exit_body_entered(body):
 	if body.is_in_group('Player') && floor == 1:
 		print('1->2')
 		floor = 2
-		#$Level1.call_deferred("free")
 		$Level1/TileMap.set_layer_enabled(0, false)
-		$Level2.visible = true
+		$Level2/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level2/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
@@ -28,7 +32,7 @@ func _on_level_2_exit_body_entered(body):
 		print('2->3')
 		floor = 3
 		$Level2/TileMap.set_layer_enabled(0, false)
-		$Level3.visible = true
+		$Level3/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level3/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
@@ -37,7 +41,7 @@ func _on_level_3_exit_body_entered(body):
 		print('3->4')
 		floor = 4
 		$Level3/TileMap.set_layer_enabled(0, false)
-		$Level4.visible = true
+		$Level4/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level4/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
@@ -46,7 +50,7 @@ func _on_level_4_exit_body_entered(body):
 		print('4->5')
 		floor = 5
 		$Level4/TileMap.set_layer_enabled(0, false)
-		$Level5.visible = true
+		$Level5/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level5/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
@@ -55,7 +59,7 @@ func _on_level_5_exit_body_entered(body):
 		print('5->6')
 		floor = 6
 		$Level5/TileMap.set_layer_enabled(0, false)
-		$Level6.visible = true
+		$Level6/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level6/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const BASE_SPEED = 300.0
+const BASE_SPEED = 400.0
 
 var is_inbounds = true
 
