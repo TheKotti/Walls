@@ -11,6 +11,12 @@ func _ready():
 	$Level4/TileMap.set_layer_enabled(0, false)
 	$Level5/TileMap.set_layer_enabled(0, false)
 	$Level6/TileMap.set_layer_enabled(0, false)
+	$Level1.visible = true
+	$Level2.visible = true
+	$Level3.visible = true
+	$Level4.visible = true
+	$Level5.visible = true
+	$Level6.visible = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,8 +29,8 @@ func _on_level_1_exit_body_entered(body):
 		print('1->2')
 		floor = 2
 		$Level1/TileMap.set_layer_enabled(0, false)
-		$Level2/TileMap.set_layer_enabled(0, true)
-		var tilemap = $Level2/TileMap as TileMap
+		$Level6/TileMap.set_layer_enabled(0, true)
+		var tilemap = $Level6/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_2_exit_body_entered(body):
@@ -69,3 +75,14 @@ func _on_level_6_exit_body_entered(body):
 		print('6->7')
 		floor = 7
 		$Level6/TileMap.set_layer_enabled(0, false)
+
+
+func _on_left_wrap_body_entered(body):
+	if body.is_in_group('Player'):
+		body.position = Vector2($RightWrap.position.x - 20, body.position.y)
+
+
+func _on_right_wrap_body_entered(body):
+	if body.is_in_group('Player'):
+		body.position = Vector2($LeftWrap.position.x + 20, body.position.y)
+
