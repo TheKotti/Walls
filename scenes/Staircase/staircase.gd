@@ -55,3 +55,13 @@ func _on_level_5_exit_body_entered(body):
 		print('5->6')
 		floor = 6
 		$Level5/TileMap.set_layer_enabled(0, false)
+		$Level6.visible = true
+		var tilemap = $Level6/TileMap as TileMap
+		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
+
+
+func _on_level_6_exit_body_entered(body):
+	if body.is_in_group('Player') && floor == 6:
+		print('6->7')
+		floor = 7
+		$Level6/TileMap.set_layer_enabled(0, false)
