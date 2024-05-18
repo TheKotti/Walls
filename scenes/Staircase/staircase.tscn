@@ -136,6 +136,23 @@ position = Vector2(1586, -123)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWrap"]
 shape = SubResource("SegmentShape2D_n8pw0")
 
+[node name="TopWrap" type="Area2D" parent="."]
+position = Vector2(-424, -152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWrap"]
+position = Vector2(-36, -23)
+rotation = -1.5708
+scale = Vector2(0.40129, 2.98099)
+shape = SubResource("SegmentShape2D_txkv5")
+
+[node name="BottomWrap" type="Area2D" parent="."]
+position = Vector2(-520, 1001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWrap"]
+rotation = -1.5708
+scale = Vector2(0.40129, 2.98099)
+shape = SubResource("SegmentShape2D_txkv5")
+
 [connection signal="body_entered" from="Level6/Level6Exit" to="." method="_on_level_6_exit_body_entered"]
 [connection signal="body_entered" from="Level5/Level5Exit" to="." method="_on_level_5_exit_body_entered"]
 [connection signal="body_entered" from="Level4/Level4Exit" to="." method="_on_level_4_exit_body_entered"]
@@ -143,6 +160,6 @@ shape = SubResource("SegmentShape2D_n8pw0")
 [connection signal="body_entered" from="Level2/Level2Exit" to="." method="_on_level_2_exit_body_entered"]
 [connection signal="body_entered" from="Level1/Level1Exit" to="." method="_on_level_1_exit_body_entered"]
 [connection signal="body_entered" from="LeftWrap" to="." method="_on_left_wrap_body_entered"]
-[connection signal="body_exited" from="LeftWrap" to="." method="_on_left_wrap_body_exited"]
 [connection signal="body_entered" from="RightWrap" to="." method="_on_right_wrap_body_entered"]
-[connection signal="body_exited" from="RightWrap" to="." method="_on_right_wrap_body_exited"]
+[connection signal="body_entered" from="TopWrap" to="." method="_on_top_wrap_body_entered"]
+[connection signal="body_entered" from="BottomWrap" to="." method="_on_bottom_wrap_body_entered"]

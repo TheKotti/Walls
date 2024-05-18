@@ -29,8 +29,8 @@ func _on_level_1_exit_body_entered(body):
 		print('1->2')
 		floor = 2
 		$Level1/TileMap.set_layer_enabled(0, false)
-		$Level6/TileMap.set_layer_enabled(0, true)
-		var tilemap = $Level6/TileMap as TileMap
+		$Level2/TileMap.set_layer_enabled(0, true)
+		var tilemap = $Level2/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_2_exit_body_entered(body):
@@ -86,3 +86,12 @@ func _on_right_wrap_body_entered(body):
 	if body.is_in_group('Player'):
 		body.position = Vector2($LeftWrap.position.x + 20, body.position.y)
 
+
+func _on_top_wrap_body_entered(body):
+	if body.is_in_group('Player'):
+		body.position = Vector2(body.position.x, $BottomWrap.position.y - 20)
+
+
+func _on_bottom_wrap_body_entered(body):
+	if body.is_in_group('Player'):
+		body.position = Vector2(body.position.x, $TopWrap.position.y + 20)
