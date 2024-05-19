@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://denrdhtycg2yh"]
+
+[ext_resource type="Script" path="res://scenes/WrapContainer/wrap_container.gd" id="1_wcpj1"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_txkv5"]
+b = Vector2(0, 710)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_n8pw0"]
+a = Vector2(0, -64)
+b = Vector2(0, 1286)
+
+[node name="WrapContainer" type="Node2D"]
+script = ExtResource("1_wcpj1")
+
+[node name="LeftWrap" type="Area2D" parent="."]
+position = Vector2(-424, -152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWrap"]
+position = Vector2(-2, -23)
+scale = Vector2(0.40129, 1.86099)
+shape = SubResource("SegmentShape2D_txkv5")
+
+[node name="RightWrap" type="Area2D" parent="."]
+position = Vector2(1586, -123)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWrap"]
+shape = SubResource("SegmentShape2D_n8pw0")
+
+[node name="TopWrap" type="Area2D" parent="."]
+position = Vector2(-424, -152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWrap"]
+position = Vector2(-36, -23)
+rotation = -1.5708
+scale = Vector2(0.40129, 2.98099)
+shape = SubResource("SegmentShape2D_txkv5")
+
+[node name="BottomWrap" type="Area2D" parent="."]
+position = Vector2(-520, 1001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWrap"]
+rotation = -1.5708
+scale = Vector2(0.40129, 2.98099)
+shape = SubResource("SegmentShape2D_txkv5")

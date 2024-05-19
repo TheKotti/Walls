@@ -75,23 +75,3 @@ func _on_level_6_exit_body_entered(body):
 		print('6->7')
 		floor = 7
 		$Level6/TileMap.set_layer_enabled(0, false)
-
-
-func _on_left_wrap_body_entered(body):
-	if body.is_in_group('Player'):
-		body.position = Vector2($RightWrap.position.x - 20, body.position.y)
-
-
-func _on_right_wrap_body_entered(body):
-	if body.is_in_group('Player'):
-		body.position = Vector2($LeftWrap.position.x + 20, body.position.y)
-
-
-func _on_top_wrap_body_entered(body):
-	if body.is_in_group('Player'):
-		body.position = Vector2(body.position.x, $BottomWrap.position.y - 20)
-
-
-func _on_bottom_wrap_body_entered(body):
-	if body.is_in_group('Player'):
-		body.position = Vector2(body.position.x, $TopWrap.position.y + 20)
