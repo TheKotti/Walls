@@ -8,6 +8,7 @@ func _ready():
 	# Prevent weird scrolling when launching the game
 	await get_tree().create_timer(0.1).timeout
 	self.position_smoothing_enabled = true
+	
 	if Global.main_node.name == 'MovingDungeonLevel':
 		self.position_smoothing_enabled = false
 	elif Global.main_node.name == 'StaircaseLevel':

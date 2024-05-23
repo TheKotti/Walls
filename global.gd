@@ -22,9 +22,10 @@ var last_room: Area2D:
 			
 		elif main_node.name == 'MovingDungeonLevel':
 			var viewport_container: SubViewportContainer = main_node.find_child('SubViewportContainer')
-			var player = subviewport.find_child('VisiblePlayer')
-			var dungeon = subviewport.find_child('VisibleDungeon')
-			viewport_container.position = value.position + magic_vector
+			var tween = get_tree().create_tween()
+			tween.set_ease(Tween.EASE_OUT)
+			tween.set_trans(Tween.TRANS_EXPO)
+			tween.tween_property(viewport_container, "position", value.position + magic_vector, 0.5)
 
 			camera.set_limits(value)
 
