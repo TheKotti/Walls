@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://cflaupbjvbtpe"]
+
+[ext_resource type="Script" path="res://scenes/OoBGateway/oob_gateway.gd" id="1_tduia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s3w5"]
+size = Vector2(20, 27.1656)
+
+[node name="DungeonGateway" type="Node2D"]
+position = Vector2(304, 944)
+rotation = 1.5708
+script = ExtResource("1_tduia")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(8, 0)
+scale = Vector2(0.5, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+scale = Vector2(1, 1.39815)
+shape = SubResource("RectangleShape2D_4s3w5")
+
+[node name="Entrance" type="Area2D" parent="."]
+position = Vector2(-8, 0)
+scale = Vector2(0.5, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance"]
+scale = Vector2(1, 1.39815)
+shape = SubResource("RectangleShape2D_4s3w5")
+debug_color = Color(0.952941, 0, 0.54902, 0.419608)

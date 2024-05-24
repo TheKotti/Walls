@@ -14,7 +14,6 @@ func _ready():
 	add_to_group("Player")
 
 func _physics_process(delta):
-	print(self.position)
 	update_animation()
 	move_and_slide()
 

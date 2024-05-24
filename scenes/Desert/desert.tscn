@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/Desert/desert.gd" id="1_qinvo"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="1_wj1sn"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_23d1m"]
-[ext_resource type="Script" path="res://scenes/Dungeon/Room.gd" id="4_riwss"]
+[ext_resource type="Script" path="res://scenes/Room/Room.gd" id="4_riwss"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lat6u"]
 size = Vector2(16, 9.5)
