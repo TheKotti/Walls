@@ -3,7 +3,7 @@ extends Node
 # This stuff is added to Project Settings -> Autoload
 
 # Debug settings
-var show_dungeon_when_oob = false
+var show_dungeon_when_oob = true
 
 # References to core nodes that make the game work at all
 var camera: Camera2D

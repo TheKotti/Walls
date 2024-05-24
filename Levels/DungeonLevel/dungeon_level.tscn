@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cv51chbdnxt60"]
+[gd_scene load_steps=8 format=3 uid="uid://cv51chbdnxt60"]
 
 [ext_resource type="Script" path="res://scenes/Main/DungeonLevel.gd" id="1_2ae4h"]
 [ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_8ir66"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://oo7775mfdh48" path="res://scenes/Dungeon/dungeon.tscn" id="4_jhvi7"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_vl5k0"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_1je1g"]
+[ext_resource type="PackedScene" uid="uid://df03h0yi6goxi" path="res://scenes/WrapContainer/wrap_container.tscn" id="7_bhhl4"]
 
 [node name="DungeonLevel" type="Node2D"]
 script = ExtResource("1_2ae4h")
@@ -43,3 +44,6 @@ limit_bottom = 480
 limit_smoothed = true
 position_smoothing_speed = 8.0
 script = ExtResource("6_1je1g")
+
+[node name="WrapContainer" parent="." instance=ExtResource("7_bhhl4")]
+enable_loop = false
