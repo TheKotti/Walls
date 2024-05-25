@@ -3,7 +3,7 @@ extends Node
 # This stuff is added to Project Settings -> Autoload
 
 # Debug settings
-var show_dungeon_when_oob = true
+var show_dungeon_when_oob = false
 
 # References to core nodes that make the game work at all
 var camera: Camera2D
@@ -22,6 +22,13 @@ var last_room: Area2D:
 			
 		elif main_node.name == 'MovingDungeonLevel':
 			var viewport_container: SubViewportContainer = main_node.find_child('SubViewportContainer')
+			
+			var room_size = value.get_child(0).shape.size
+			var viewport = viewport_container.get_child(0)
+			viewport.size = room_size + Vector2(room_margin * 2, room_margin * 2)
+			print(room_size)
+			print(viewport.size)
+			
 			var tween = get_tree().create_tween()
 			tween.set_ease(Tween.EASE_OUT)
 			tween.set_trans(Tween.TRANS_EXPO)
@@ -31,6 +38,7 @@ var last_room: Area2D:
 
 # Progression related flags and such
 var magic_vector = Vector2(640, 300)
+var room_margin = 8
 var dungeon_revealed = false
 var has_pickaxe = false
 var deleted_things: Array[String] = []

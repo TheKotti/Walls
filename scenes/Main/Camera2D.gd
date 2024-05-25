@@ -21,16 +21,15 @@ func _process(delta):
 
 func set_limits(area: Area2D):
 	var rect_size = area.get_node('CollisionShape2D').get_shape().get_size()
-	var margin_size = 8
 	
-#	print(area.position)
-#	print(rect_size)
-#	print(area.transform)
+	#print(area.position)
+	#print(rect_size)
+	#print(area.transform)
 	
 	var left = area.position.x
 	var top = area.position.y
-	var right = left + (rect_size.x + margin_size * 2)
-	var bottom = top + (rect_size.y + margin_size * 2)
+	var right = left + (rect_size.x + Global.room_margin * 2)
+	var bottom = top + (rect_size.y + Global.room_margin * 2)
 	
 	
 	self.set_limit(SIDE_LEFT, left)

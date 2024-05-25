@@ -13,10 +13,8 @@
 script = ExtResource("1_gtp77")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
-offset_left = 640.0
-offset_top = 300.0
-offset_right = 1280.0
-offset_bottom = 780.0
+offset_right = 640.0
+offset_bottom = 480.0
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false

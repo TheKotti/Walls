@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/Staircase/staircase.gd" id="1_4vygb"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_kbp6t"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_owuhx"]
-[ext_resource type="PackedScene" uid="uid://denrdhtycg2yh" path="res://scenes/WrapContainer/wrap_container.tscn" id="4_xx0ta"]
+[ext_resource type="PackedScene" uid="uid://denrdhtycg2yh" path="res://scenes/WrapContainer/wrap_container_fucky.tscn" id="4_xx0ta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vdpbn"]
 size = Vector2(28, 16)
