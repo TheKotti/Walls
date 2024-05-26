@@ -5,6 +5,7 @@ extends Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	for item in $Items.get_children():
+		item.visible = true
 		if item.get_meta('item_type_enum') != item_type:
 			item.set_layer_enabled(0, false)
 		
@@ -18,5 +19,5 @@ func _process(_delta):
 
 func _on_body_entered(body):
 	if body.is_in_group('Player'):
-		Global.items_received.append(Global.ITEM_TYPE.PICKAXE)
+		Global.items_received.append(item_type)
 		self.queue_free()

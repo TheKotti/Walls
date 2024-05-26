@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://cb41ryi1a1a7t"]
+
+[ext_resource type="Script" path="res://scenes/Fireplace/Fireplace.gd" id="1_75oe2"]
+[ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="2_lrybx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_16v8f"]
+radius = 13.0384
+
+[node name="Fireplace" type="Area2D"]
+script = ExtResource("1_75oe2")
+
+[node name="Tilemaps" type="Node2D" parent="."]
+
+[node name="Base" type="TileMap" parent="Tilemaps"]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_set = ExtResource("2_lrybx")
+format = 2
+layer_0/tile_data = PackedInt32Array(-65536, 786434, 0, -1, 720898, 0, 65535, 720898, 1, 0, 786434, 1)
+
+[node name="Fire" type="TileMap" parent="Tilemaps"]
+texture_filter = 1
+position = Vector2(-8, -13)
+tile_set = ExtResource("2_lrybx")
+format = 2
+layer_0/tile_data = PackedInt32Array(-65536, 983041, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(1.08155, 1)
+shape = SubResource("CircleShape2D_16v8f")

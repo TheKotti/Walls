@@ -17,16 +17,24 @@ func _physics_process(_delta):
 	update_animation()
 	move_and_slide()
 
-func use_pickaxe():
-	print('PICKAXING')
-	var areas = interaction_area.get_overlapping_areas()
-	for area in areas:
-		if (area.is_in_group('BreakArea')):
-			area.destroy()
+func use_item():
+	if Global.items_received.has(Global.ITEM_TYPE.PICKAXE):
+		print('PICKAXING')
+		var areas = interaction_area.get_overlapping_areas()
+		for area in areas:
+			if (area.is_in_group('BreakArea')):
+				area.destroy()
+				
+	if Global.items_received.has(Global.ITEM_TYPE.TORCH):
+		print('TORCHING')
+		var areas = interaction_area.get_overlapping_areas()
+		for area in areas:
+			if (area.is_in_group('Fireplace')):
+				area.toggle()
 
 func _input(event):
-	if event.is_action_pressed('ui_select') and Global.items_received.has(Global.ITEM_TYPE.PICKAXE):
-		use_pickaxe()
+	if event.is_action_pressed('ui_select'):
+		use_item()
 
 func update_animation():
 	#print(self.name + ' ' + JSON.stringify(self.position))
