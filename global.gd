@@ -2,6 +2,16 @@ extends Node
 
 # This stuff is added to Project Settings -> Autoload
 
+enum ITEM_TYPE {PICKAXE, TORCH}
+
+# Progression related flags and such
+var magic_vector = Vector2(640, 300)
+var room_margin = 8
+var dungeon_revealed = false
+var has_pickaxe = false
+var items_received: Array[ITEM_TYPE] = []
+var deleted_things: Array[String] = []
+
 # Debug settings
 var show_dungeon_when_oob = false
 
@@ -36,12 +46,6 @@ var last_room: Area2D:
 
 			camera.set_limits(value)
 
-# Progression related flags and such
-var magic_vector = Vector2(640, 300)
-var room_margin = 8
-var dungeon_revealed = false
-var has_pickaxe = false
-var deleted_things: Array[String] = []
 
 func _ready():
 	
