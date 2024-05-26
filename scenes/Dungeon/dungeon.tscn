@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://oo7775mfdh48"]
+[gd_scene load_steps=11 format=3 uid="uid://oo7775mfdh48"]
 
 [ext_resource type="Script" path="res://scenes/Dungeon/dungeon.gd" id="1_okj1v"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_8di13"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://cflaupbjvbtpe" path="res://scenes/OoBGateway/oob_gateway.tscn" id="5_mu1y2"]
 [ext_resource type="PackedScene" uid="uid://bh4r7lc7qdoml" path="res://scenes/PickupItem/pickupitem.tscn" id="6_uxlhj"]
 [ext_resource type="PackedScene" uid="uid://b8kl6t376jubf" path="res://scenes/BreakWall/break_wall.tscn" id="7_meev1"]
-[ext_resource type="PackedScene" uid="uid://cb41ryi1a1a7t" path="res://scenes/Fireplace/fireplace.tscn" id="8_wvjyc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvkhu"]
 size = Vector2(624, 464)
@@ -71,7 +70,6 @@ position = Vector2(912, 944)
 
 [node name="Pickaxe" parent="." instance=ExtResource("6_uxlhj")]
 position = Vector2(-488, 728)
-item_type = 1
 
 [node name="BreakWall" parent="." instance=ExtResource("7_meev1")]
 position = Vector2(992, 928)
@@ -91,11 +89,5 @@ shape = SubResource("RectangleShape2D_uibqg")
 [node name="TileMap2" type="TileMap" parent="."]
 tile_set = ExtResource("3_bhdmm")
 format = 2
-
-[node name="PickupItem" parent="." instance=ExtResource("6_uxlhj")]
-position = Vector2(-392, 608)
-
-[node name="Fireplace" parent="." instance=ExtResource("8_wvjyc")]
-position = Vector2(-320, 832)
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]

@@ -2,6 +2,9 @@ extends Node2D
 
 @export var is_lit = false
 
+signal fire_lit
+signal fire_unlit
+
 var fire
 
 # Called when the node enters the scene tree for the first time.
@@ -22,10 +25,13 @@ func _process(delta):
 func light():
 	is_lit = true
 	fire.set_layer_enabled(0, true)
+	fire_lit.emit()
+	
 	
 func unlight():
 	is_lit = false
 	fire.set_layer_enabled(0, false)
+	fire_unlit.emit()
 
 func toggle():
 	if (is_lit):
