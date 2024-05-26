@@ -75,11 +75,10 @@ item_type = 1
 [node name="BreakWall" parent="." instance=ExtResource("7_meev1")]
 position = Vector2(992, 928)
 rotation = 1.5708
-wall = true
 
 [node name="BreakWall2" parent="." instance=ExtResource("7_meev1")]
 position = Vector2(608, 576)
-rubble = true
+wall_type = 1
 
 [node name="LadderDown" type="Area2D" parent="."]
 position = Vector2(528, 840)

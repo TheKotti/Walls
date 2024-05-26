@@ -1,14 +1,10 @@
 extends Area2D
 
-
-
 @export var item_type: Global.ITEM_TYPE
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	for item in $Items.get_children():
-		print(item.name)
-		print(item.get_meta('item_type_enum'))
 		if item.get_meta('item_type_enum') != item_type:
 			item.set_layer_enabled(0, false)
 		
@@ -17,10 +13,10 @@ func _ready():
 		self.queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	pass
 
 func _on_body_entered(body):
 	if body.is_in_group('Player'):
-		Global.has_pickaxe = true
+		Global.items_received.append(Global.ITEM_TYPE.PICKAXE)
 		self.queue_free()

@@ -13,20 +13,19 @@ func _ready():
 	interaction_area = $InteractionArea
 	add_to_group("Player")
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	update_animation()
 	move_and_slide()
 
 func use_pickaxe():
 	print('PICKAXING')
 	var areas = interaction_area.get_overlapping_areas()
-	print(areas)
 	for area in areas:
 		if (area.is_in_group('BreakArea')):
 			area.destroy()
 
 func _input(event):
-	if event.is_action_pressed('ui_select') and Global.has_pickaxe:
+	if event.is_action_pressed('ui_select') and Global.items_received.has(Global.ITEM_TYPE.PICKAXE):
 		use_pickaxe()
 
 func update_animation():
@@ -111,7 +110,6 @@ func handle_camera_moving_dungeon(area):
 			is_inbounds = true
 			
 			# Delete temporary fake dungeon
-			var dungeon = Global.main_node.get_node('%VisibleDungeon')
 			Global.temp_dungeon.queue_free()
 			
 			# Move self to subviewport
@@ -154,7 +152,6 @@ func handle_camera_dungeon(area):
 		is_inbounds = true
 		
 		# Delete temporary fake dungeon
-		var dungeon = Global.main_node.get_node('%VisibleDungeon')
 		Global.temp_dungeon.queue_free()
 		
 		# Move self to subviewport

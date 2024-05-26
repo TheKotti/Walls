@@ -13,28 +13,28 @@ script = ExtResource("1_eqc5d")
 position = Vector2(32, 80)
 shape = SubResource("RectangleShape2D_52pg5")
 
-[node name="Placeholder" type="TileMap" parent="CollisionShape2D"]
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Placeholder" type="TileMap" parent="Walls"]
 texture_filter = 1
-position = Vector2(-32, -80)
 scale = Vector2(2, 2)
 tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 131072, 1, 65536, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262144, 131072, 1, 1, 196608, 1, 65537, 196608, 1, 131073, 196608, 1, 196609, 196608, 1, 262145, 196608, 1)
+metadata/wall_type_enum = -1
 
-[node name="Wall" type="TileMap" parent="CollisionShape2D"]
-visible = false
+[node name="Wall" type="TileMap" parent="Walls"]
 texture_filter = 1
-position = Vector2(-32, -80)
 scale = Vector2(2, 2)
 tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 131072, 1, 65536, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262144, 131072, 1, 1, 196608, 1, 65537, 196608, 1, 131073, 196608, 1, 196609, 196608, 1, 262145, 196608, 1)
+metadata/wall_type_enum = 0
 
-[node name="Rubble" type="TileMap" parent="CollisionShape2D"]
-visible = false
+[node name="Rubble" type="TileMap" parent="Walls"]
 texture_filter = 1
-position = Vector2(-32, -80)
 scale = Vector2(2, 2)
 tile_set = ExtResource("2_ym13o")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 262144, 3, 65536, 393216, 3, 131072, 327680, 3, 196608, 393216, 3, 262144, 327680, 3, 1, 327680, 3, 65537, 262144, 3, 131073, 393216, 3, 196609, 327680, 3, 262145, 393216, 3)
+metadata/wall_type_enum = 1

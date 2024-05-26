@@ -15,7 +15,7 @@ func _ready():
 		self.position_smoothing_speed = 40
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	#print(Global.last_room)
 	pass
 
