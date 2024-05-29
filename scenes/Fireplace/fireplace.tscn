@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://cb41ryi1a1a7t"]
+[gd_scene load_steps=5 format=3 uid="uid://cb41ryi1a1a7t"]
 
 [ext_resource type="Script" path="res://scenes/Fireplace/Fireplace.gd" id="1_75oe2"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="2_lrybx"]
+[ext_resource type="Texture2D" uid="uid://c8ylj22jlrsr4" path="res://assets/light.png" id="3_1urin"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_16v8f"]
 radius = 13.0384
@@ -24,6 +25,13 @@ position = Vector2(-8, -13)
 tile_set = ExtResource("2_lrybx")
 format = 2
 layer_0/tile_data = PackedInt32Array(-65536, 983041, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tilemaps/Fire"]
+modulate = Color(1, 1, 1, 0.172549)
+z_index = 1000
+position = Vector2(8, 5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_1urin")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2)
