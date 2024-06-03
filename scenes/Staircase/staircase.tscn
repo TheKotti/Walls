@@ -16,7 +16,24 @@ visible = false
 position = Vector2(320, 240)
 texture = ExtResource("2_kbp6t")
 
+[node name="Level7" type="Node2D" parent="."]
+
+[node name="TileMap" type="TileMap" parent="Level7"]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_set = ExtResource("3_owuhx")
+format = 2
+layer_0/tile_data = PackedInt32Array(917521, 917509, 10)
+
+[node name="Level7Exit" type="Area2D" parent="Level7"]
+position = Vector2(-728, 890)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level7/Level7Exit"]
+position = Vector2(1288, -430)
+shape = SubResource("RectangleShape2D_vdpbn")
+
 [node name="Level6" type="Node2D" parent="."]
+visible = false
 
 [node name="TileMap" type="TileMap" parent="Level6"]
 texture_filter = 1
@@ -101,6 +118,7 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="Level1" type="Node2D" parent="."]
+visible = false
 
 [node name="TileMap" type="TileMap" parent="Level1"]
 texture_filter = 1
@@ -118,6 +136,7 @@ shape = SubResource("RectangleShape2D_vdpbn")
 
 [node name="WrapContainer" parent="." instance=ExtResource("4_xx0ta")]
 
+[connection signal="body_entered" from="Level7/Level7Exit" to="." method="_on_level_7_exit_body_entered"]
 [connection signal="body_entered" from="Level6/Level6Exit" to="." method="_on_level_6_exit_body_entered"]
 [connection signal="body_entered" from="Level5/Level5Exit" to="." method="_on_level_5_exit_body_entered"]
 [connection signal="body_entered" from="Level4/Level4Exit" to="." method="_on_level_4_exit_body_entered"]

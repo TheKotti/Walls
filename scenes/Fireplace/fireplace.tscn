@@ -17,7 +17,7 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = ExtResource("2_lrybx")
 format = 2
-layer_0/tile_data = PackedInt32Array(-65536, 786434, 0, -1, 720898, 0, 65535, 720898, 1, 0, 786434, 1)
+layer_0/tile_data = PackedInt32Array(-65536, 786437, 0, -1, 720901, 0, 65535, 720901, 1, 0, 786437, 1)
 
 [node name="Fire" type="Node2D" parent="Tilemaps"]
 position = Vector2(0, -12)
@@ -31,6 +31,7 @@ layer_0/tile_data = PackedInt32Array(-65536, 983041, 3)
 
 [node name="Sprite2D" type="Sprite2D" parent="Tilemaps/Fire/FireTile"]
 modulate = Color(0.294118, 0.294118, 0.294118, 0.184314)
+position = Vector2(8, 1)
 texture = ExtResource("3_lqdkc")
 
 [node name="PointLight2D" type="PointLight2D" parent="Tilemaps/Fire/FireTile/Sprite2D"]

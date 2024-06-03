@@ -2,27 +2,39 @@ extends Node2D
 
 var floor = 1
 var viewport
+var wrap_count = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	viewport = self.get_viewport()
+	$WrapContainer.on_wrap.connect(handle_wrap)
 	$Level2/TileMap.set_layer_enabled(0, false)
 	$Level3/TileMap.set_layer_enabled(0, false)
 	$Level4/TileMap.set_layer_enabled(0, false)
 	$Level5/TileMap.set_layer_enabled(0, false)
 	$Level6/TileMap.set_layer_enabled(0, false)
+	$Level7/TileMap.set_layer_enabled(0, false)
 	$Level1.visible = true
 	$Level2.visible = true
 	$Level3.visible = true
 	$Level4.visible = true
 	$Level5.visible = true
 	$Level6.visible = true
+	$Level7.visible = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 
+
+func handle_wrap():
+	print(wrap_count)
+	if floor == 7:
+		wrap_count = wrap_count + 1
+		if (wrap_count == 2):
+			floor = 8
+			$Level7/TileMap.set_layer_enabled(0, true)
 
 func _on_level_1_exit_body_entered(body):
 	if body.is_in_group('Player') && floor == 1:
@@ -75,3 +87,8 @@ func _on_level_6_exit_body_entered(body):
 		print('6->7')
 		floor = 7
 		$Level6/TileMap.set_layer_enabled(0, false)
+
+
+func _on_level_7_exit_body_entered(body):
+	if body.is_in_group('Player') && floor == 8:
+		get_tree().change_scene_to_file("res://Levels/DesertLevel/desert_level.tscn")

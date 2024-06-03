@@ -95,10 +95,8 @@ format = 2
 
 [node name="Fireplace" parent="." instance=ExtResource("8_xmrja")]
 position = Vector2(160, 224)
-is_lit = true
 
 [node name="Fireplace2" parent="." instance=ExtResource("8_xmrja")]
-visible = false
 position = Vector2(480, 224)
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]
