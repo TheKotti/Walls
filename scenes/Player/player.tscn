@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cr7hhlh65eliq"]
+[gd_scene load_steps=27 format=3 uid="uid://cr7hhlh65eliq"]
 
 [ext_resource type="Script" path="res://scenes/Player/player.gd" id="1_0t43w"]
 [ext_resource type="Texture2D" uid="uid://l8ol1o128puq" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle D.png" id="2_bu7n4"]
@@ -158,6 +158,9 @@ height = 15.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_he3ls"]
 radius = 5.0
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_de3et"]
+polygon = PackedVector2Array(-0.5, -7.5, -6, -1.5, -6, 4.5, -3, 8, 3, 8, 6, 4.5, 6, -2, 1, -8, -1, -8, -1, -7)
+
 [node name="Player" type="CharacterBody2D"]
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -184,5 +187,8 @@ scale = Vector2(0.075, 0.075)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraMoverArea"]
 shape = SubResource("CircleShape2D_he3ls")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_de3et")
 
 [connection signal="area_entered" from="CameraMoverArea" to="." method="_on_camera_mover_area_area_entered"]

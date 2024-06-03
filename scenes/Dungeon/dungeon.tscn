@@ -39,6 +39,7 @@ script = ExtResource("4_hjocn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Room1"]
 position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_bvkhu")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="Room2" type="Area2D" parent="."]
 position = Vector2(-640, 480)
@@ -47,6 +48,7 @@ script = ExtResource("4_hjocn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Room2"]
 position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_fg0bh")
+debug_color = Color(0, 0.6, 0.701961, 0.419608)
 
 [node name="Room3" type="Area2D" parent="."]
 position = Vector2(0, 480)
@@ -96,6 +98,7 @@ position = Vector2(160, 224)
 is_lit = true
 
 [node name="Fireplace2" parent="." instance=ExtResource("8_xmrja")]
+visible = false
 position = Vector2(480, 224)
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]
