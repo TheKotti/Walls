@@ -57,5 +57,14 @@ func _ready():
 	get_viewport().transparent_bg = true
 
 func _input(event):
-	if event is InputEventKey and event.keycode == KEY_ESCAPE:
-		get_tree().quit()
+	if event is InputEventKey:
+		if event.keycode == KEY_ESCAPE:
+			get_tree().quit()
+		elif event.keycode == KEY_1:
+			get_tree().change_scene_to_file("res://Levels/DesertLevel/desert_level.tscn")
+		elif event.keycode == KEY_2:
+			get_tree().change_scene_to_file("res://Levels/DungeonLevel/dungeon_level.tscn")
+		elif event.keycode == KEY_3:
+			get_tree().change_scene_to_file("res://Levels/MovingDungeonLevel/moving_dungeon_level.tscn")
+		elif event.keycode == KEY_4:
+			get_tree().change_scene_to_file("res://Levels/StaircaseLevel/staircase_level.tscn")

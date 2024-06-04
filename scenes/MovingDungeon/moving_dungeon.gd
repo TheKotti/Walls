@@ -18,7 +18,6 @@ func _ready():
 	to_bottom.body_entered.connect(_on_bottom_half_body_entered)
 	to_top.body_entered.connect(_on_top_half_body_entered)
 	$Half2.scale = Vector2(0,0)
-#	$HiddenWall.set_layer_enabled(0, false)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,7 +36,6 @@ func _on_bottom_half_body_entered(body):
 		area = 2
 		$Half1.scale = Vector2(0,0)
 		$Half2.scale = Vector2(1,1)
-#		$HiddenWall.set_layer_enabled(0, true)
 		
 func _on_top_half_body_entered(body):
 	if body.is_in_group('Player') && area == 2:
@@ -45,7 +43,6 @@ func _on_top_half_body_entered(body):
 		area = 1
 		$Half2.scale = Vector2(0,0)
 		$Half1.scale = Vector2(1,1)
-#		$HiddenWall.set_layer_enabled(0, false)
 		
 
 func _on_ladder_down_body_entered(body):

@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://dn8mh6cnbh50r"]
+[gd_scene load_steps=8 format=3 uid="uid://dn8mh6cnbh50r"]
 
 [ext_resource type="Script" path="res://Levels/MovingDungeonLevel/moving_dungeon_level.gd" id="1_gtp77"]
 [ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_vf8tr"]
 [ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_35ttv"]
 [ext_resource type="PackedScene" uid="uid://bccwhdfl1ifpj" path="res://scenes/MovingDungeon/moving_dungeon.tscn" id="4_jf4yr"]
-[ext_resource type="Script" path="res://scenes/MovingDungeon/moving_dungeon.gd" id="5_nl34k"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_r7of1"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_ai47o"]
 [ext_resource type="PackedScene" uid="uid://df03h0yi6goxi" path="res://scenes/WrapContainer/wrap_container.tscn" id="7_37ng2"]
@@ -13,8 +12,10 @@
 script = ExtResource("1_gtp77")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
-offset_right = 640.0
-offset_bottom = 480.0
+offset_left = 640.0
+offset_top = 300.0
+offset_right = 1280.0
+offset_bottom = 780.0
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false
@@ -28,7 +29,6 @@ position = Vector2(320, 240)
 
 [node name="VisibleDungeon" parent="SubViewportContainer/SubViewport" instance=ExtResource("4_jf4yr")]
 unique_name_in_owner = true
-script = ExtResource("5_nl34k")
 
 [node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
 visible = false
