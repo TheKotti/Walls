@@ -1,48 +1,77 @@
 [gd_scene load_steps=8 format=3 uid="uid://cv51chbdnxt60"]
 
-[ext_resource type="Script" path="res://scenes/Main/DungeonLevel.gd" id="1_2ae4h"]
-[ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_8ir66"]
+[ext_resource type="Script" path="res://Levels/DungeonLevel/dungeon_level.gd" id="1_yk1s4"]
 [ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_g06y4"]
 [ext_resource type="PackedScene" uid="uid://oo7775mfdh48" path="res://scenes/Dungeon/dungeon.tscn" id="4_jhvi7"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_vl5k0"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_1je1g"]
 [ext_resource type="PackedScene" uid="uid://df03h0yi6goxi" path="res://scenes/WrapContainer/wrap_container.tscn" id="7_bhhl4"]
 
+[sub_resource type="GDScript" id="GDScript_uwyl2"]
+script/source = "extends SubViewport
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	get_viewport().transparent_bg = true
+	# Make the area surrounding the playable area transparent and allow mouse passthrough
+	#var viewport_corners = get_viewport_corners()
+	#DisplayServer.window_set_mouse_passthrough(viewport_corners)
+
+
+func get_viewport_corners():
+	var rect = self.get_visible_rect()
+	var xpos = 640 # Centered X position of the frame
+	var ypos = 300 # Centered Y position of the frame
+	var width = rect.size.x
+	var height = rect.size.y
+	var viewport_size_multiplier = self.get_screen_transform()
+
+	var viewport_corners: PackedVector2Array = [
+		Vector2(xpos, ypos) * viewport_size_multiplier, # Top left corner
+		Vector2(xpos+width, ypos) * viewport_size_multiplier, # Top right corner
+		Vector2(xpos+width, ypos+height) * viewport_size_multiplier, # Bottom Right corner
+		Vector2(xpos, ypos+height) * viewport_size_multiplier, # Bottom left corner
+	  ]
+	
+	return viewport_corners
+"
+
 [node name="DungeonLevel" type="Node2D"]
-script = ExtResource("1_2ae4h")
+script = ExtResource("1_yk1s4")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_left = 640.0
+offset_top = 300.0
+offset_right = 1280.0
+offset_bottom = 780.0
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer"]
-layout_mode = 2
-
-[node name="SubViewport" type="SubViewport" parent="CenterContainer/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+unique_name_in_owner = true
 handle_input_locally = false
 size = Vector2i(640, 480)
 render_target_update_mode = 4
-script = ExtResource("2_8ir66")
+script = SubResource("GDScript_uwyl2")
 
-[node name="VisiblePlayer" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("3_g06y4")]
+[node name="Player" parent="SubViewportContainer/SubViewport" instance=ExtResource("3_g06y4")]
+unique_name_in_owner = true
 z_index = 1
 position = Vector2(320, 240)
 
-[node name="VisibleDungeon" parent="CenterContainer/SubViewportContainer/SubViewport" instance=ExtResource("4_jhvi7")]
+[node name="Level" parent="SubViewportContainer/SubViewport" instance=ExtResource("4_jhvi7")]
 unique_name_in_owner = true
 
-[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
 visible = false
 texture = ExtResource("5_vl5k0")
 centered = false
 
-[node name="Camera2D" type="Camera2D" parent="CenterContainer/SubViewportContainer/SubViewport"]
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
 limit_left = 0
 limit_top = 0
 limit_right = 640
 limit_bottom = 480
 limit_smoothed = true
-position_smoothing_speed = 8.0
 script = ExtResource("6_1je1g")
 
 [node name="WrapContainer" parent="." instance=ExtResource("7_bhhl4")]

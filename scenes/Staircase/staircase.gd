@@ -1,6 +1,6 @@
 extends Node2D
 
-var floor = 1
+var floor_number = 1
 var viewport
 var wrap_count = 0
 
@@ -24,58 +24,58 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	pass
 
 
 func handle_wrap():
 	print(wrap_count)
-	if floor == 7:
+	if floor_number == 7:
 		wrap_count = wrap_count + 1
 		if (wrap_count == 2):
-			floor = 8
+			floor_number = 8
 			$Level7/TileMap.set_layer_enabled(0, true)
 
 func _on_level_1_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 1:
+	if body.is_in_group('Player') && floor_number == 1:
 		print('1->2')
-		floor = 2
+		floor_number = 2
 		$Level1/TileMap.set_layer_enabled(0, false)
 		$Level2/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level2/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_2_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 2:
+	if body.is_in_group('Player') && floor_number == 2:
 		print('2->3')
-		floor = 3
+		floor_number = 3
 		$Level2/TileMap.set_layer_enabled(0, false)
 		$Level3/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level3/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_3_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 3:
+	if body.is_in_group('Player') && floor_number == 3:
 		print('3->4')
-		floor = 4
+		floor_number = 4
 		$Level3/TileMap.set_layer_enabled(0, false)
 		$Level4/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level4/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_4_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 4:
+	if body.is_in_group('Player') && floor_number == 4:
 		print('4->5')
-		floor = 5
+		floor_number = 5
 		$Level4/TileMap.set_layer_enabled(0, false)
 		$Level5/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level5/TileMap as TileMap
 		viewport.size = Vector2(tilemap.get_used_rect().size) * 32
 
 func _on_level_5_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 5:
+	if body.is_in_group('Player') && floor_number == 5:
 		print('5->6')
-		floor = 6
+		floor_number = 6
 		$Level5/TileMap.set_layer_enabled(0, false)
 		$Level6/TileMap.set_layer_enabled(0, true)
 		var tilemap = $Level6/TileMap as TileMap
@@ -83,12 +83,12 @@ func _on_level_5_exit_body_entered(body):
 
 
 func _on_level_6_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 6:
+	if body.is_in_group('Player') && floor_number == 6:
 		print('6->7')
-		floor = 7
+		floor_number = 7
 		$Level6/TileMap.set_layer_enabled(0, false)
 
 
 func _on_level_7_exit_body_entered(body):
-	if body.is_in_group('Player') && floor == 8:
+	if body.is_in_group('Player') && floor_number == 8:
 		get_tree().change_scene_to_file("res://Levels/DesertLevel/desert_level.tscn")

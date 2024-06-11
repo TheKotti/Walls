@@ -1,0 +1,61 @@
+extends Node2D
+
+var player
+var dungeon
+var root
+var subviewport
+
+var temp_dungeon
+
+var last_room: Area2D:
+	get:
+		return last_room
+	set(value):
+		if value != last_room:
+			last_room = value
+			Global.camera.move_camera_center(value)
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	player = %Player
+	dungeon = %Level
+	root = self
+	subviewport = %SubViewport
+	
+	Events.room_entered.connect(handle_room_change)
+	Events.world_exited.connect(handle_world_exit)
+	Events.world_entered.connect(handle_world_enter)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+	pass
+
+func handle_room_change(area):
+	last_room = area
+
+func handle_world_exit():
+	# Move player to main node
+	player.call_deferred("reparent", self)
+	player.global_position += Global.magic_vector - last_room.position
+	
+	# Create temporary duplicate dungeon and move it to main
+	var oob_dungeon = dungeon.duplicate()
+	oob_dungeon.global_position += (Global.magic_vector - last_room.position)
+	self.call_deferred("add_child", oob_dungeon)
+	temp_dungeon = oob_dungeon
+	
+	if !Global.show_dungeon_when_oob:
+		temp_dungeon.visible = false
+
+	# Disable mouse passthrough
+	if Global.dungeon_revealed == false:
+		Global.dungeon_revealed = true
+		#DisplayServer.window_set_mouse_passthrough([])
+
+func handle_world_enter():
+	# Delete temporary fake dungeon
+	temp_dungeon.queue_free()
+
+	# Move player to subviewport
+	player.call_deferred("reparent", subviewport)
+	player.global_position -= Global.magic_vector - last_room.position

@@ -39,7 +39,6 @@ script = ExtResource("4_hjocn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Room1"]
 position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_bvkhu")
-debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="Room2" type="Area2D" parent="."]
 position = Vector2(-640, 480)
@@ -88,10 +87,6 @@ scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDown"]
 shape = SubResource("RectangleShape2D_uibqg")
-
-[node name="TileMap2" type="TileMap" parent="."]
-tile_set = ExtResource("3_bhdmm")
-format = 2
 
 [node name="Fireplace" parent="." instance=ExtResource("8_xmrja")]
 position = Vector2(160, 224)
