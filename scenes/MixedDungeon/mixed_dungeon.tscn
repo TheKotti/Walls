@@ -1,19 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://n71xle7sjt4p"]
+[gd_scene load_steps=8 format=3 uid="uid://n71xle7sjt4p"]
 
 [ext_resource type="Script" path="res://scenes/Dungeon/dungeon.gd" id="1_07vqn"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_5lck3"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_x2kms"]
 [ext_resource type="Script" path="res://scenes/Room/Room.gd" id="4_jx6sl"]
-[ext_resource type="PackedScene" uid="uid://cflaupbjvbtpe" path="res://scenes/OoBGateway/oob_gateway.tscn" id="5_60e8b"]
+[ext_resource type="PackedScene" uid="uid://bh4r7lc7qdoml" path="res://scenes/PickupItem/pickupitem.tscn" id="5_6gwo5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvkhu"]
 size = Vector2(624, 464)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fg0bh"]
 size = Vector2(624, 464)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uibqg"]
-size = Vector2(16, 9.5)
 
 [node name="MixedDungeon" type="Node2D"]
 script = ExtResource("1_07vqn")
@@ -46,16 +43,6 @@ position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_fg0bh")
 debug_color = Color(0, 0.6, 0.701961, 0.419608)
 
-[node name="DungeonGateway" parent="." instance=ExtResource("5_60e8b")]
-
-[node name="DungeonGateway2" parent="." instance=ExtResource("5_60e8b")]
-position = Vector2(912, 944)
-
-[node name="LadderDown" type="Area2D" parent="."]
-position = Vector2(528, 840)
-scale = Vector2(2, 2)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDown"]
-shape = SubResource("RectangleShape2D_uibqg")
-
-[connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]
+[node name="PickupItem" parent="." instance=ExtResource("5_6gwo5")]
+position = Vector2(496, 144)
+item_type = 2

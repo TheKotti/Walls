@@ -16,14 +16,14 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func use_item():
-	if Global.items_received.has(Global.ITEM_TYPE.PICKAXE):
+	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
 		print('PICKAXING')
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('BreakArea')):
 				area.destroy()
 				
-	if Global.items_received.has(Global.ITEM_TYPE.TORCH):
+	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
 		print('TORCHING')
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:

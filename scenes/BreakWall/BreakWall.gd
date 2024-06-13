@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var wall_type: Global.BREAKWALL_TYPE
+@export var wall_type: Enums.BREAKWALL_TYPE
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

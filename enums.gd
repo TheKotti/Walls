@@ -1,0 +1,9 @@
+extends Node
+
+enum ITEM_TYPE {
+	PICKAXE = 0, 
+	TORCH = 1, 
+	FLUTE = 2
+}
+enum BREAKWALL_TYPE {WALL, RUBBLE}
+enum CAMERA_STATE {CENTER, MOVING}

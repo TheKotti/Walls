@@ -91,4 +91,4 @@ func _on_level_6_exit_body_entered(body):
 
 func _on_level_7_exit_body_entered(body):
 	if body.is_in_group('Player') && floor_number == 8:
-		get_tree().change_scene_to_file("res://Levels/DesertLevel/desert_level.tscn")
+		get_tree().change_scene_to_file("res://Levels/MixedDungeonLevel/mixed_dungeon_level.tscn")
