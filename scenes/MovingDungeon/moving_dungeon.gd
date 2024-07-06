@@ -46,5 +46,5 @@ func _on_top_half_body_entered(body):
 		
 
 func _on_ladder_down_body_entered(body):
-	if body.is_in_group('Player'):
+	if body.is_in_group('Player') && area == 2:
 		get_tree().change_scene_to_file("res://Levels/StaircaseLevel/staircase_level.tscn")
