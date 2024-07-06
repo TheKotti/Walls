@@ -9,6 +9,7 @@ var dungeon_revealed = false
 var items_received: Array[Enums.ITEM_TYPE] = []
 var deleted_things: Array[String] = []
 var is_inbounds = true
+var camera_state = Enums.CAMERA_STATE.CENTER
 
 # Debug settings
 var show_dungeon_when_oob = false
