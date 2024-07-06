@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const BASE_SPEED = 400.0
+const BASE_SPEED = 810.0
 
 var last_direction = Vector2.RIGHT
 var animated_sprite: AnimatedSprite2D
@@ -22,7 +22,7 @@ func use_pickaxe():
 		for area in areas:
 			if (area.is_in_group('BreakArea')):
 				area.destroy()
-			
+
 func use_torch():
 	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
 		print('TORCHING')
@@ -43,7 +43,6 @@ func use_flute():
 			Global.camera.position_smoothing_enabled = true
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
 			Global.camera.position_smoothing_enabled = false
-
 func _input(event):
 	if event.is_action_pressed('ui_select'):
 		use_pickaxe()

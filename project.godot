@@ -13,6 +13,9 @@ config_version=5
 config/name="Walls2"
 run/main_scene="res://Levels/DesertLevel/desert_level.tscn"
 config/features=PackedStringArray("4.1", "Forward Plus")
+boot_splash/show_image=false
+boot_splash/fullsize=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
 
 [autoload]
@@ -31,3 +34,7 @@ window/size/transparent=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/per_pixel_transparency/allowed=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
