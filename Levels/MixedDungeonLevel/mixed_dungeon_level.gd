@@ -19,4 +19,4 @@ func _process(_delta):
 	pass
 
 func handle_room_change(area):
-	last_room = area		
+	last_room = area

@@ -30,7 +30,7 @@ func use_torch():
 		for area in areas:
 			if (area.is_in_group('Fireplace')):
 				area.toggle()
-
+				
 func use_flute():
 	if Global.items_received.has(Enums.ITEM_TYPE.FLUTE):
 		print('FLUTING')
@@ -38,18 +38,17 @@ func use_flute():
 		if Global.camera_state == Enums.CAMERA_STATE.size():
 			Global.camera_state = 0 as Enums.CAMERA_STATE
 		print(Global.camera_state)
-
+		
 		if Global.camera_state == Enums.CAMERA_STATE.CENTER:
 			Global.camera.position_smoothing_enabled = true
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
 			Global.camera.position_smoothing_enabled = false
-
 func _input(event):
 	if event.is_action_pressed('ui_select'):
 		use_pickaxe()
 		use_torch()
 		use_flute()
-
+		
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		if event.keycode == KEY_Z:
 			use_pickaxe()
@@ -75,6 +74,7 @@ func update_animation():
 		update_interaction_area()
 		
 		# Set animation while moving
+		# abs checks because for some reason the vector decided to be 0.99 instead of 1
 		if direction.x != 0 && abs(direction.x) > abs(direction.y):
 			animated_sprite.play("walk_right")
 		elif direction.y < 0:
