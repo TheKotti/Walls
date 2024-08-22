@@ -15,10 +15,9 @@ var camera_state = Enums.CAMERA_STATE.CENTER
 var show_dungeon_when_oob = false
 
 # References to core nodes that make the game work at all
-var camera: Camera2D
+var camera: CustomCamera
 
 func _ready():
-	
 	# Lower all volume
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -30)
 		

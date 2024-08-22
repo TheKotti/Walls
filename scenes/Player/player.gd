@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const BASE_SPEED = 810.0
+const BASE_SPEED = 350.0
 
 var last_direction = Vector2.RIGHT
 var animated_sprite: AnimatedSprite2D
@@ -43,6 +43,7 @@ func use_flute():
 			Global.camera.position_smoothing_enabled = true
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
 			Global.camera.position_smoothing_enabled = false
+			
 func _input(event):
 	if event.is_action_pressed('ui_select'):
 		use_pickaxe()

@@ -159,7 +159,7 @@ height = 15.0
 radius = 5.0
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_de3et"]
-polygon = PackedVector2Array(-0.5, -7.5, -6, -1.5, -6, 4.5, -3, 8, 3, 8, 6, 4.5, 6, -2, 1, -8, -1, -8, -1, -7)
+polygon = PackedVector2Array(-1, -8, -6, -2, -6, 4.5, -3, 8, 3, 8, 6, 4.5, 6, -2, 1, -8, -1, -8)
 
 [node name="Player" type="CharacterBody2D"]
 texture_filter = 1
@@ -168,7 +168,7 @@ script = ExtResource("1_0t43w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_u8tba")
-animation = &"walk_up"
+animation = &"walk_down"
 autoplay = "idle_down"
 speed_scale = 2.0
 

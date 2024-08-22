@@ -17,6 +17,7 @@ position = Vector2(320, 240)
 texture = ExtResource("2_kbp6t")
 
 [node name="Level7" type="Node2D" parent="."]
+visible = false
 
 [node name="TileMap" type="TileMap" parent="Level7"]
 texture_filter = 1

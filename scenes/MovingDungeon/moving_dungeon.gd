@@ -26,9 +26,10 @@ func _process(_delta):
 	
 func check_fires():
 	print('fire?')
-	if fireplace1.is_lit && fireplace2.is_lit:
+	var wall = $Half2/HiddenWall
+	if wall != null && fireplace1.is_lit && fireplace2.is_lit:
 		print('FIRE!')
-		$Half2/HiddenWall.queue_free()
+		wall.queue_free()
 
 func _on_bottom_half_body_entered(body):
 	if body.is_in_group('Player') && area == 1:
@@ -43,7 +44,6 @@ func _on_top_half_body_entered(body):
 		area = 1
 		$Half2.scale = Vector2(0,0)
 		$Half1.scale = Vector2(1,1)
-		
 
 func _on_ladder_down_body_entered(body):
 	if body.is_in_group('Player') && area == 2:

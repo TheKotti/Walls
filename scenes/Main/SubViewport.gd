@@ -4,7 +4,7 @@ extends SubViewport
 func _ready():
 	get_viewport().transparent_bg = true
 	# Make the area surrounding the playable area transparent and allow mouse passthrough
-	#var viewport_corners = get_viewport_corners()
+	var _viewport_corners = get_viewport_corners()
 	#DisplayServer.window_set_mouse_passthrough(viewport_corners)
 
 func get_viewport_corners():
