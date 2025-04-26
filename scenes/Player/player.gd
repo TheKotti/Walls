@@ -23,14 +23,12 @@ func _physics_process(_delta):
 func use_pickaxe():	
 	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
 		print('PICKAXING')
-		audio_player.stream = pickaxe_sound
-		audio_player.play()
+		play_sound(pickaxe_sound)
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('BreakArea')):
 				area.destroy()
-				audio_player.stream = breakwall_sound
-				audio_player.play()
+				play_sound(breakwall_sound)
 
 func use_torch():
 	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
@@ -111,3 +109,7 @@ func update_interaction_area():
 		interaction_area.position = Vector2(0, -11)
 	elif last_direction.y > 0:
 		interaction_area.position = Vector2(0, 11)
+
+func play_sound(sound):
+	audio_player.stream = sound
+	audio_player.play()
