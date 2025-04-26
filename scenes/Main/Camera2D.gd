@@ -20,8 +20,8 @@ func move_camera_center(target_room):
 	print("")
 	print("STILL CAMERA: target room pos / global current camera pos / target+current pos")
 	print(target_room.position)
-	print(Global.current_camera_position)
-	print(target_room.position + Global.current_camera_position)
+	print(Global.current_room_position)
+	print(target_room.position + Global.current_room_position)
 	
 	var left = target_room.position.x
 	var top = target_room.position.y
@@ -34,7 +34,7 @@ func move_camera_center(target_room):
 	self.set_limit(SIDE_BOTTOM, bottom)
 	
 	# Probably wrong? Need to set this correctly and use in the window move
-	Global.current_camera_position = target_room.position + Global.magic_vector
+	Global.current_room_position = target_room.position
 	
 # THIS DOESN'T ALWAYS WORK
 func move_camera_window(target_room, main_node):
@@ -44,12 +44,12 @@ func move_camera_window(target_room, main_node):
 	var viewport = viewport_container.get_child(0)
 	viewport.size = room_size + Vector2(Global.room_margin * 2, Global.room_margin * 2)
 	
-	var target_pos = target_room.position + Global.current_camera_position
+	var target_pos = target_room.position + Global.current_room_position
 	
 	print("")
 	print("MOVING CAMERA: target room pos / global current camera pos / target+current pos")
 	print(target_room.position)
-	print(Global.current_camera_position)
+	print(Global.current_room_position)
 	print(target_pos)
 	
 	var tween = get_tree().create_tween()
@@ -59,8 +59,8 @@ func move_camera_window(target_room, main_node):
 
 	var rect_size = target_room.get_node('CollisionShape2D').get_shape().get_size()
 	
-	var left = target_room.position.x - Global.current_camera_position.x + Global.magic_vector.x
-	var top = target_room.position.y - Global.current_camera_position.y + Global.magic_vector.y
+	var left = target_room.position.x - Global.current_room_position.x + Global.magic_vector.x
+	var top = target_room.position.y - Global.current_room_position.y + Global.magic_vector.y
 	var right = left + (rect_size.x + Global.room_margin * 2)
 	var bottom = top + (rect_size.y + Global.room_margin * 2)
 	
