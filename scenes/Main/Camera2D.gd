@@ -20,8 +20,8 @@ func set_limits(area: Area2D):
 	#print(rect_size)
 	#print(area.transform)
 	
-	var left = area.position.x
-	var top = area.position.y
+	var left = area.position.x - Global.current_camera_position.x + Global.magic_vector.x
+	var top = area.position.y - Global.current_camera_position.y + Global.magic_vector.y
 	var right = left + (rect_size.x + Global.room_margin * 2)
 	var bottom = top + (rect_size.y + Global.room_margin * 2)
 	
@@ -39,6 +39,10 @@ func move_camera_window(target_room, main_node):
 	var room_size = target_room.get_child(0).shape.size
 	var viewport = viewport_container.get_child(0)
 	viewport.size = room_size + Vector2(Global.room_margin * 2, Global.room_margin * 2)
+	
+	var target_pos = target_room.position + Global.magic_vector
+	
+	print(target_pos)
 	
 	var tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)
