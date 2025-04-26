@@ -190,3 +190,5 @@ shape = SubResource("CircleShape2D_he3ls")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="."]
 occluder = SubResource("OccluderPolygon2D_de3et")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

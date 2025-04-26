@@ -4,10 +4,15 @@ const BASE_SPEED = 350.0
 
 var last_direction = Vector2.RIGHT
 var animated_sprite: AnimatedSprite2D
+var audio_player: AudioStreamPlayer
 var interaction_area: Area2D
+
+var pickaxe_sound = preload("res://assets/sfx/pickaxe.wav")
+var breakwall_sound = preload("res://assets/sfx/breakwall.wav")
 
 func _ready():
 	animated_sprite = $AnimatedSprite2D
+	audio_player = $AudioStreamPlayer
 	interaction_area = $InteractionArea
 	add_to_group("Player")
 
@@ -15,13 +20,17 @@ func _physics_process(_delta):
 	update_animation()
 	move_and_slide()
 
-func use_pickaxe():
+func use_pickaxe():	
 	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
 		print('PICKAXING')
+		audio_player.stream = pickaxe_sound
+		audio_player.play()
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('BreakArea')):
 				area.destroy()
+				audio_player.stream = breakwall_sound
+				audio_player.play()
 
 func use_torch():
 	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
