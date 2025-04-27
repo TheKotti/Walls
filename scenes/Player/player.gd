@@ -48,6 +48,7 @@ func use_flute():
 		
 		if Global.camera_state == Enums.CAMERA_STATE.CENTER:
 			Global.camera.position_smoothing_enabled = true
+			Global.current_room_position = Vector2(Global.camera.limit_left, Global.camera.limit_top)
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
 			Global.camera.position_smoothing_enabled = false
 			
