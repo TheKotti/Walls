@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bhxkm0y8ik4ga"]
+[gd_scene load_steps=8 format=3 uid="uid://bhxkm0y8ik4ga"]
 
-[ext_resource type="Script" path="res://scenes/Desert/desert.gd" id="1_44d03"]
+[ext_resource type="Script" path="res://scenes/Puzzle/puzzle.gd" id="1_3ktc3"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_xns7w"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_12rss"]
 [ext_resource type="Script" path="res://scenes/Room/Room.gd" id="4_qyij7"]
+[ext_resource type="PackedScene" uid="uid://cflaupbjvbtpe" path="res://scenes/OoBGateway/oob_gateway.tscn" id="5_en6oj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lat6u"]
 size = Vector2(16, 9.5)
@@ -11,8 +12,8 @@ size = Vector2(16, 9.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kdfb"]
 size = Vector2(624, 464)
 
-[node name="Desert" type="Node2D"]
-script = ExtResource("1_44d03")
+[node name="Puzzle" type="Node2D"]
+script = ExtResource("1_3ktc3")
 
 [node name="Smallsquare" type="Sprite2D" parent="."]
 visible = false
@@ -57,5 +58,9 @@ script = ExtResource("4_qyij7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room3"]
 position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_1kdfb")
+
+[node name="DungeonGateway" parent="." instance=ExtResource("5_en6oj")]
+position = Vector2(295, 16)
+rotation = 4.71239
 
 [connection signal="body_entered" from="DungeonEntrance" to="." method="_on_dungeon_entrance_body_entered"]

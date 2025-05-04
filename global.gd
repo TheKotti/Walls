@@ -43,3 +43,5 @@ func _input(event):
 			get_tree().change_scene_to_file("res://Levels/StaircaseLevel/staircase_level.tscn")
 		elif event.keycode == KEY_5:
 			get_tree().change_scene_to_file("res://Levels/MixedDungeonLevel/mixed_dungeon_level.tscn")
+		elif event.keycode == KEY_6:
+			get_tree().change_scene_to_file("res://Levels/PuzzleLevel/puzzle_level.tscn")
