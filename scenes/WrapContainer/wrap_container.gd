@@ -18,7 +18,7 @@ func _ready():
 func _on_left_wrap_body_entered(body):
 	if body.is_in_group('Player'):
 		print('left')
-		on_wrap.emit()
+		on_wrap.emit("left")
 		if enable_loop:
 			body.position = Vector2($RightWrap.position.x - 20, body.position.y)
 		else:
@@ -28,7 +28,7 @@ func _on_left_wrap_body_entered(body):
 func _on_right_wrap_body_entered(body):
 	if body.is_in_group('Player'):
 		print('right')
-		on_wrap.emit()
+		on_wrap.emit("right")
 		if enable_loop:
 			body.position = Vector2($LeftWrap.position.x + 20, body.position.y)
 		else:
@@ -37,7 +37,7 @@ func _on_right_wrap_body_entered(body):
 func _on_top_wrap_body_entered(body):
 	if body.is_in_group('Player'):
 		print('top')
-		on_wrap.emit()
+		on_wrap.emit("top")
 		if enable_loop:
 			body.position = Vector2(body.position.x, $BottomWrap.position.y - 30)
 		else:
@@ -47,7 +47,7 @@ func _on_top_wrap_body_entered(body):
 func _on_bottom_wrap_body_entered(body):
 	if body.is_in_group('Player'):
 		print('bottom')
-		on_wrap.emit()
+		on_wrap.emit("bottom")
 		if enable_loop:
 			body.position = Vector2(body.position.x, $TopWrap.position.y + 30)
 		else:
