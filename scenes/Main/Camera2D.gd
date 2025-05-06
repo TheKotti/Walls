@@ -37,6 +37,10 @@ func move_camera_window(target_room, main_node):
 	
 	var target_pos = target_room.position + Global.magic_vector + Global.current_room_position
 	
+	print("target_room.position: ",target_room.position)
+	print("Global.current_room_position: ", Global.current_room_position)
+	print("target_pos: ", target_pos)
+	
 	var tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_EXPO)

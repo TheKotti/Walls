@@ -7,6 +7,7 @@ var subviewport
 
 var temp_dungeon
 var correct_counter: int = 0
+var wrap_counter: int = 0
 var correct_sequence = ["top", "left", "right", "top"]
 
 var last_room: Area2D:
@@ -19,7 +20,7 @@ var last_room: Area2D:
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	player = %Player
-	dungeon = %Level
+	dungeon = %World
 	root = self
 	subviewport = %SubViewport
 	
@@ -36,14 +37,23 @@ func handle_room_change(area):
 	last_room = area
 	
 func handle_wrap(direction):
+	temp_dungeon.scale = Vector2(0,0)
+	%World.scale = Vector2(0,0)
+	
 	if direction == correct_sequence[correct_counter]:
 		print("correct", direction, correct_counter)
 		correct_counter = correct_counter + 1
+		wrap_counter = wrap_counter + 1
 		if correct_counter == correct_sequence.size():
 			print("YOUR WINNER")
 	else:
 		correct_counter = 0
+		wrap_counter = wrap_counter + 1
 		print("NOPE")
+		
+	if wrap_counter >= 3 && correct_counter != wrap_counter:
+		temp_dungeon.scale = Vector2(1,1)
+		%World.scale = Vector2(1,1)
 
 func handle_world_exit():
 	# Move player to main node

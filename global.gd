@@ -5,6 +5,7 @@ extends Node
 # Progression related flags and such
 var magic_vector = Vector2(640, 300)
 var current_room_position = Vector2(0,0)
+var current_view_position = Vector2(640,300)
 var room_margin = 8
 var dungeon_revealed = false
 var items_received: Array[Enums.ITEM_TYPE] = []

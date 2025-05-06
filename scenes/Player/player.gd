@@ -44,7 +44,7 @@ func use_flute():
 		Global.camera_state = (Global.camera_state + 1) as Enums.CAMERA_STATE
 		if Global.camera_state == Enums.CAMERA_STATE.size():
 			Global.camera_state = 0 as Enums.CAMERA_STATE
-		print(Global.camera_state)
+
 		
 		if Global.camera_state == Enums.CAMERA_STATE.CENTER:
 			Global.camera.position_smoothing_enabled = true
