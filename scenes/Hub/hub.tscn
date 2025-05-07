@@ -1,0 +1,131 @@
+[gd_scene load_steps=7 format=3 uid="uid://b2h1v7xrjg4k6"]
+
+[ext_resource type="Script" path="res://scenes/Hub/hub.gd" id="1_0l6lg"]
+[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_ar428"]
+[ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_qpmw4"]
+[ext_resource type="Script" path="res://scenes/Room/Room.gd" id="4_c040i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvkhu"]
+size = Vector2(624, 464)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uibqg"]
+size = Vector2(16, 9.5)
+
+[node name="Hub" type="Node2D"]
+script = ExtResource("1_0l6lg")
+
+[node name="Smallsquare" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(320, 240)
+texture = ExtResource("2_ar428")
+
+[node name="TileMap" type="TileMap" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_set = ExtResource("3_qpmw4")
+format = 2
+layer_0/tile_data = PackedInt32Array(917509, 65536, 1, 917504, 131072, 3, 917505, 65536, 1, 917506, 65536, 1, 917507, 65536, 1, 917508, 65536, 1, 917510, 65536, 1, 917517, 65536, 1, 917518, 65536, 1, 917519, 65536, 1, 917520, 65536, 1, 917521, 65536, 1, 917522, 65536, 1, 917523, 196608, 3, 19, 65536, 3, 0, 0, 3, 65555, 131072, 1, 131091, 131072, 1, 196627, 131072, 1, 262163, 131072, 1, 327699, 131072, 1, 851987, 131072, 1, 786451, 131072, 1, 720915, 131072, 1, 851968, 196608, 1, 786432, 196608, 1, 720896, 196608, 1, 655360, 196608, 1, 65536, 196608, 1, 131072, 196608, 1, 196608, 196608, 1, 262144, 196608, 1, 327680, 196608, 1, 1, 0, 1, 2, 0, 1, 3, 0, 1, 4, 0, 1, 5, 0, 1, 6, 0, 1, 7, 0, 1, 18, 0, 1, 17, 0, 1, 16, 0, 1, 65544, 458752, 3, 131080, 458752, 3, 196616, 458752, 3, 262152, 458752, 3, 327688, 458752, 3, 393224, 458752, 3, 458760, 458752, 3, 524296, 458752, 3, 589832, 458752, 3, 655368, 458752, 3, 720904, 458752, 3, 786440, 458752, 3, 851976, 458752, 3, 65545, 458752, 3, 131081, 327682, 21, 196617, 458752, 3, 262153, 458752, 3, 327689, 458752, 3, 393225, 458752, 3, 458761, 458752, 3, 524297, 458752, 3, 589833, 458752, 3, 655369, 327682, 21, 720905, 458752, 3, 786441, 458752, 3, 851977, 458752, 3, 65546, 458752, 3, 131082, 458752, 3, 196618, 983042, 17, 262154, 458752, 3, 327690, 458752, 3, 393226, 458752, 3, 458762, 458752, 3, 524298, 458752, 3, 589834, 458752, 3, 655370, 458752, 3, 720906, 458752, 3, 786442, 458752, 3, 851978, 458752, 3, 65547, 458752, 3, 131083, 458752, 3, 196619, 458752, 3, 262155, 458752, 3, 327691, 458752, 3, 393227, 458752, 3, 458763, 458752, 3, 524299, 458752, 3, 589835, 458752, 3, 655371, 458752, 3, 720907, 458752, 3, 786443, 458752, 3, 851979, 458752, 3, 65548, 458752, 3, 131084, 458752, 3, 196620, 458752, 3, 262156, 458752, 3, 327692, 458752, 3, 393228, 458752, 3, 458764, 458752, 3, 524300, 458752, 3, 589836, 458752, 3, 655372, 458752, 3, 720908, 458752, 3, 786444, 458752, 3, 851980, 458752, 3, 65549, 458752, 3, 131085, 458752, 3, 196621, 458752, 3, 262157, 458752, 3, 327693, 458752, 3, 393229, 458752, 3, 458765, 458752, 3, 524301, 458752, 3, 589837, 458752, 3, 655373, 458752, 3, 720909, 458752, 3, 786445, 458752, 3, 851981, 458752, 3, 65550, 458752, 3, 131086, 458752, 3, 196622, 458752, 3, 262158, 458752, 3, 327694, 458752, 3, 393230, 458752, 3, 458766, 458752, 3, 524302, 458752, 3, 589838, 458752, 3, 655374, 458752, 3, 720910, 458752, 3, 786446, 458752, 3, 851982, 458752, 3, 65551, 458752, 3, 131087, 458752, 3, 196623, 458752, 3, 262159, 458752, 3, 327695, 458752, 3, 393231, 458752, 3, 458767, 458752, 3, 524303, 458752, 3, 589839, 458752, 3, 655375, 458752, 3, 720911, 458752, 3, 786447, 458752, 3, 851983, 458752, 3, 65537, 458752, 3, 131073, 458752, 3, 196609, 458752, 3, 262145, 458752, 3, 327681, 458752, 3, 393217, 458752, 3, 458753, 458752, 3, 524289, 458752, 3, 589825, 458752, 3, 655361, 458752, 3, 720897, 458752, 3, 786433, 458752, 3, 851969, 458752, 3, 65538, 262146, 21, 131074, 851970, 3, 196610, 851970, 5, 262146, 851970, 7, 327682, 458752, 3, 393218, 458752, 3, 458754, 458752, 3, 524290, 458752, 3, 589826, 458752, 3, 655362, 458752, 3, 720898, 458752, 3, 786434, 458752, 3, 851970, 458752, 3, 65539, 262146, 21, 131075, 917506, 3, 196611, 917506, 5, 262147, 917506, 9, 327683, 458752, 3, 393219, 458752, 3, 458755, 458752, 3, 524291, 458752, 3, 589827, 458752, 3, 655363, 917506, 1, 720899, 458752, 3, 786435, 458752, 3, 851971, 458752, 3, 65540, 262146, 21, 131076, 983042, 3, 196612, 983042, 5, 262148, 983042, 7, 327684, 458752, 3, 393220, 458752, 3, 458756, 458752, 3, 524292, 458752, 3, 589828, 458752, 3, 655364, 458752, 3, 720900, 458752, 3, 786436, 458752, 3, 851972, 458752, 3, 65541, 262146, 21, 131077, 262146, 21, 196613, 262146, 21, 262149, 262146, 21, 327685, 458752, 3, 393221, 458752, 3, 458757, 458752, 3, 524293, 458752, 3, 589829, 458752, 3, 655365, 458752, 3, 720901, 458752, 3, 786437, 458752, 3, 851973, 458752, 3, 65542, 458752, 3, 131078, 458752, 3, 196614, 458752, 3, 262150, 458752, 3, 327686, 458752, 3, 393222, 458752, 3, 458758, 458752, 3, 524294, 458752, 3, 589830, 458752, 3, 655366, 458752, 3, 720902, 458752, 3, 786438, 458752, 3, 851974, 458752, 3, 65543, 458752, 3, 131079, 458752, 3, 196615, 458752, 3, 262151, 458752, 3, 327687, 458752, 3, 393223, 458752, 3, 458759, 458752, 3, 524295, 458752, 3, 589831, 458752, 3, 655367, 458752, 3, 720903, 458752, 3, 786439, 458752, 3, 851975, 458752, 3, 65552, 458752, 3, 131088, 458752, 3, 196624, 458752, 3, 262160, 458752, 3, 327696, 458752, 3, 393232, 458752, 3, 458768, 458752, 3, 524304, 458752, 3, 589840, 458752, 3, 655376, 589826, 11, 720912, 458752, 3, 786448, 458752, 3, 851984, 458752, 3, 65553, 458752, 3, 131089, 458752, 3, 196625, 589826, 6, 262161, 458752, 3, 327697, 458752, 3, 393233, 458752, 3, 458769, 458752, 3, 524305, 458752, 3, 589841, 458752, 3, 655377, 458752, 3, 720913, 458752, 3, 786449, 458752, 3, 851985, 458752, 3, 65554, 458752, 3, 131090, 458752, 3, 196626, 458752, 3, 262162, 458752, 3, 327698, 458752, 3, 393234, 458752, 3, 458770, 458754, 21, 524306, 458752, 3, 589842, 458752, 3, 655378, 458752, 3, 720914, 458754, 21, 786450, 458752, 3, 851986, 458752, 3, 655379, 131072, 1, 589843, 131072, 1, 393235, 131072, 1, 524307, 131072, 1, 458771, 131072, 1, 917511, 65536, 1, 917512, 65536, 1, 917513, 327682, 21, 917514, 327682, 21, 917515, 65536, 1, 917516, 65536, 1, 393216, 196608, 1, 458752, 196608, 1, 524288, 196608, 1, 589824, 196608, 1, 15, 0, 1, 14, 0, 1, 13, 0, 1, 8, 0, 1, 9, 0, 1, 10, 0, 1, 11, 0, 1, 12, 0, 1)
+
+[node name="Room1" type="Area2D" parent="."]
+script = ExtResource("4_c040i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room1"]
+position = Vector2(320, 240)
+shape = SubResource("RectangleShape2D_bvkhu")
+
+[node name="ToDesert" type="Area2D" parent="."]
+position = Vector2(318, 471)
+scale = Vector2(5.01822, -0.891597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToDesert"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="ToDungeon" type="Area2D" parent="."]
+position = Vector2(111, 144)
+scale = Vector2(1.67274, -1.97425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToDungeon"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="ToMovingDungeon" type="Area2D" parent="."]
+position = Vector2(111, 339)
+scale = Vector2(1.67274, -1.97425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToMovingDungeon"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="ToStaircase" type="Area2D" parent="."]
+position = Vector2(526, 337)
+scale = Vector2(1.67274, -1.97425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToStaircase"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="ToMixedDungeon" type="Area2D" parent="."]
+position = Vector2(561, 113)
+scale = Vector2(1.67274, -1.97425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToMixedDungeon"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="ToPuzzle" type="Area2D" parent="."]
+position = Vector2(335, 112)
+scale = Vector2(1.67274, -2.53425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToPuzzle"]
+shape = SubResource("RectangleShape2D_uibqg")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 294.0
+offset_top = 452.0
+offset_right = 346.0
+offset_bottom = 478.0
+text = "Desert"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 81.0
+offset_top = 157.0
+offset_right = 152.0
+offset_bottom = 183.0
+text = "Dungeon"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 53.0
+offset_top = 350.0
+offset_right = 180.0
+offset_bottom = 376.0
+text = "MovingDungeon"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 273.0
+offset_top = 126.0
+offset_right = 400.0
+offset_bottom = 152.0
+text = "Puzzle"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 490.0
+offset_top = 126.0
+offset_right = 617.0
+offset_bottom = 152.0
+text = "MixedDungeon"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 472.0
+offset_top = 355.0
+offset_right = 599.0
+offset_bottom = 381.0
+text = "Staircase"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="ToDesert" to="." method="_on_to_desert_body_entered"]
+[connection signal="body_entered" from="ToDungeon" to="." method="_on_to_dungeon_body_entered"]
+[connection signal="body_entered" from="ToMovingDungeon" to="." method="_on_to_moving_dungeon_body_entered"]
+[connection signal="body_entered" from="ToStaircase" to="." method="_on_to_staircase_body_entered"]
+[connection signal="body_entered" from="ToMixedDungeon" to="." method="_on_to_mixed_dungeon_body_entered"]
+[connection signal="body_entered" from="ToPuzzle" to="." method="_on_to_puzzle_body_entered"]
