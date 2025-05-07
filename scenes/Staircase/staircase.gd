@@ -28,7 +28,7 @@ func _process(_delta):
 	pass
 
 
-func handle_wrap():
+func handle_wrap(_direction):
 	print(wrap_count)
 	if floor_number == 7:
 		wrap_count = wrap_count + 1
