@@ -6,6 +6,7 @@ var reverse_dungeon
 var root
 var subviewport
 
+# All this temp dungeon shit is probably unnecessary and prone to bugs, but it shall stay as long as it works
 var temp_dungeon
 var temp_reverse_dungeon
 var correct_counter: int = 0
@@ -47,6 +48,7 @@ func handle_wrap(direction):
 		temp_reverse_dungeon.scale = Vector2(0,0)
 		%ReverseWorld.scale = Vector2(0,0)
 	
+	# Secuence failed
 	if direction != correct_sequence[correct_counter]:
 		correct_counter = 0
 		wrap_counter = wrap_counter + 1
