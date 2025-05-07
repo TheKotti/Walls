@@ -2,10 +2,12 @@ extends Node2D
 
 var player
 var dungeon
+var reverse_dungeon
 var root
 var subviewport
 
 var temp_dungeon
+var temp_reverse_dungeon
 var correct_counter: int = 0
 var wrap_counter: int = 0
 var correct_sequence = ["top", "left", "right", "top"]
@@ -21,6 +23,7 @@ var last_room: Area2D:
 func _ready():
 	player = %Player
 	dungeon = %World
+	reverse_dungeon = %ReverseWorld
 	root = self
 	subviewport = %SubViewport
 	
@@ -41,6 +44,8 @@ func handle_wrap(direction):
 	if wrap_counter == 0:
 		temp_dungeon.scale = Vector2(0,0)
 		%World.scale = Vector2(0,0)
+		temp_reverse_dungeon.scale = Vector2(0,0)
+		%ReverseWorld.scale = Vector2(0,0)
 	
 	if direction != correct_sequence[correct_counter]:
 		correct_counter = 0
@@ -58,6 +63,8 @@ func handle_wrap(direction):
 		wrap_counter = wrap_counter + 1
 		if correct_counter == correct_sequence.size():
 			correct_counter = 0
+			temp_reverse_dungeon.scale = Vector2(1,1)
+			%ReverseWorld.scale = Vector2(1,1)
 			print("YOUR WINNER")
 
 func handle_world_exit():
@@ -67,12 +74,17 @@ func handle_world_exit():
 	
 	# Create temporary duplicate dungeon and move it to main
 	var oob_dungeon = dungeon.duplicate()
+	var oob_reverse_dungeon = reverse_dungeon.duplicate()
 	oob_dungeon.global_position += (Global.magic_vector - last_room.position)
+	oob_reverse_dungeon.global_position += (Global.magic_vector - last_room.position)
 	self.call_deferred("add_child", oob_dungeon)
+	self.call_deferred("add_child", oob_reverse_dungeon)
 	temp_dungeon = oob_dungeon
+	temp_reverse_dungeon = oob_reverse_dungeon
 	
 	if !Global.show_dungeon_when_oob:
 		temp_dungeon.visible = false
+		temp_reverse_dungeon.visible = false
 
 	# Disable mouse passthrough
 	if Global.dungeon_revealed == false:
@@ -82,6 +94,7 @@ func handle_world_exit():
 func handle_world_enter():
 	# Delete temporary fake dungeon
 	temp_dungeon.queue_free()
+	temp_reverse_dungeon.queue_free()
 
 	# Move player to subviewport
 	player.call_deferred("reparent", subviewport)
