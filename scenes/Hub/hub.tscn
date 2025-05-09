@@ -11,8 +11,8 @@ size = Vector2(16, 9.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvkhu"]
 size = Vector2(624, 464)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8yn"]
-size = Vector2(632, 472)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uq16m"]
+size = Vector2(1264, 944)
 
 [node name="Hub" type="Node2D"]
 script = ExtResource("1_0l6lg")
@@ -169,13 +169,12 @@ position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_bvkhu")
 
 [node name="Room5" type="Area2D" parent="Rooms"]
-position = Vector2(-640, 0)
+position = Vector2(-1280, 0)
 script = ExtResource("4_c040i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room5"]
-position = Vector2(0, 480)
-scale = Vector2(1.99706, 2)
-shape = SubResource("RectangleShape2D_ga8yn")
+position = Vector2(640, 480)
+shape = SubResource("RectangleShape2D_uq16m")
 
 [connection signal="body_entered" from="ToDesert" to="." method="_on_to_desert_body_entered"]
 [connection signal="body_entered" from="ToDungeon" to="." method="_on_to_dungeon_body_entered"]
