@@ -50,7 +50,7 @@ func handle_world_exit():
 	# Disable mouse passthrough
 	if Global.dungeon_revealed == false:
 		Global.dungeon_revealed = true
-		DisplayServer.window_set_mouse_passthrough([])
+		#DisplayServer.window_set_mouse_passthrough([])
 
 func handle_world_enter():
 	# Delete temporary fake dungeon
