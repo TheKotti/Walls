@@ -7,12 +7,14 @@ func _ready():
 	# Prevent weird scrolling when launching the game
 	await get_tree().create_timer(0.1).timeout
 	self.position_smoothing_enabled = true
+	self.position_smoothing_speed = 5
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	#print(Global.last_room)
 	pass
 
+# Normal behaviour, screen stays still
 # THIS WORKS
 func move_camera_center(target_room):
 	var rect_size = target_room.get_node('CollisionShape2D').get_shape().get_size()
@@ -27,6 +29,7 @@ func move_camera_center(target_room):
 	self.set_limit(SIDE_RIGHT, right)
 	self.set_limit(SIDE_BOTTOM, bottom)
 	
+# Moves the window on the screen
 # THIS DOESN'T ALWAYS WORK
 func move_camera_window(target_room, main_node):
 	var viewport_container: SubViewportContainer = main_node.find_child('SubViewportContainer')
