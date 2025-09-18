@@ -12,6 +12,7 @@ var items_received: Array[Enums.ITEM_TYPE] = []
 var deleted_things: Array[String] = []
 var is_inbounds = true
 var camera_state = Enums.CAMERA_STATE.CENTER
+var music_player: AudioStreamPlayer = AudioStreamPlayer.new()
 
 # Debug settings
 var show_dungeon_when_oob = false
@@ -19,9 +20,14 @@ var show_dungeon_when_oob = false
 # References to core nodes that make the game work at all
 var camera: CustomCamera
 
+var music = preload("res://assets/sfx/indreams.mp3")
+
 func _ready():
 	# Lower all volume
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -30)
+	add_child(music_player)
+	music_player.stream = music
+	music_player.play()
 		
 	# Transparency:
 	# Project settings -> Window/Advanced -> Transparency + per pixel transparency + borderless
