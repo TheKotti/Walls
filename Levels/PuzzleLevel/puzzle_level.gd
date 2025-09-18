@@ -28,6 +28,9 @@ func _ready():
 	root = self
 	subviewport = %SubViewport
 	
+
+	subviewport.disable_mouse_passthrough()
+	
 	$WrapContainer.on_wrap.connect(handle_wrap)
 	Events.room_entered.connect(handle_room_change)
 	Events.world_exited.connect(handle_world_exit)

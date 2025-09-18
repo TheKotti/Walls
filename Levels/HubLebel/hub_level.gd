@@ -10,6 +10,8 @@ var last_room: Area2D:
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var subviewport = %SubViewport
+	subviewport.enable_mouse_passthrough()
 	Events.room_entered.connect(handle_room_change)
 
 

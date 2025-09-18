@@ -1,42 +1,13 @@
 [gd_scene load_steps=9 format=3 uid="uid://pls6vpdpc7oe"]
 
 [ext_resource type="Script" path="res://Levels/PuzzleLevel/puzzle_level.gd" id="1_5yh23"]
+[ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_50x4q"]
 [ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="2_ct0kv"]
 [ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="4_bcbc7"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="5_j2e48"]
 [ext_resource type="PackedScene" uid="uid://d26vocycan8a8" path="res://scenes/Puzzle/Puzzle.tscn" id="5_qhglo"]
 [ext_resource type="PackedScene" uid="uid://df03h0yi6goxi" path="res://scenes/WrapContainer/wrap_container.tscn" id="6_j17i4"]
 [ext_resource type="PackedScene" uid="uid://cx3pfqgospcba" path="res://scenes/Puzzle/ReversePuzzle.tscn" id="6_pagea"]
-
-[sub_resource type="GDScript" id="GDScript_uwyl2"]
-script/source = "extends SubViewport
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	get_viewport().transparent_bg = true
-	# Make the area surrounding the playable area transparent and allow mouse passthrough
-	#var viewport_corners = get_viewport_corners()
-	#DisplayServer.window_set_mouse_passthrough(viewport_corners)
-
-
-func get_viewport_corners():
-	var rect = self.get_visible_rect()
-	var xpos = 640 # Centered X position of the frame
-	var ypos = 300 # Centered Y position of the frame
-	var width = rect.size.x
-	var height = rect.size.y
-	var viewport_size_multiplier = self.get_screen_transform()
-
-	var viewport_corners: PackedVector2Array = [
-		Vector2(xpos, ypos) * viewport_size_multiplier, # Top left corner
-		Vector2(xpos+width, ypos) * viewport_size_multiplier, # Top right corner
-		Vector2(xpos+width, ypos+height) * viewport_size_multiplier, # Bottom Right corner
-		Vector2(xpos, ypos+height) * viewport_size_multiplier, # Bottom left corner
-	  ]
-	
-	return viewport_corners
-"
 
 [node name="PuzzleLevel" type="Node2D"]
 script = ExtResource("1_5yh23")
@@ -52,7 +23,7 @@ unique_name_in_owner = true
 handle_input_locally = false
 size = Vector2i(640, 480)
 render_target_update_mode = 4
-script = SubResource("GDScript_uwyl2")
+script = ExtResource("2_50x4q")
 
 [node name="Player" parent="SubViewportContainer/SubViewport" instance=ExtResource("2_ct0kv")]
 unique_name_in_owner = true

@@ -22,6 +22,8 @@ func _ready():
 	root = self
 	subviewport = %SubViewport
 	
+	subviewport.enable_mouse_passthrough()
+	
 	Events.room_entered.connect(handle_room_change)
 	Events.world_exited.connect(handle_world_exit)
 	Events.world_entered.connect(handle_world_enter)
@@ -50,7 +52,7 @@ func handle_world_exit():
 	# Disable mouse passthrough
 	if Global.dungeon_revealed == false:
 		Global.dungeon_revealed = true
-		#DisplayServer.window_set_mouse_passthrough([])
+		subviewport.disable_mouse_passthrough()
 
 func handle_world_enter():
 	# Delete temporary fake dungeon

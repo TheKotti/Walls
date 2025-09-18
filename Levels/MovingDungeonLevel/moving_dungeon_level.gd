@@ -14,6 +14,9 @@ func _ready():
 	
 	Events.room_entered.connect(handle_room_change)
 	
+	var subviewport = %SubViewport
+	subviewport.disable_mouse_passthrough()
+	
 	await get_tree().create_timer(0.2).timeout
 	Global.camera.position_smoothing_enabled = false
 
