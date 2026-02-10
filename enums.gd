@@ -3,7 +3,8 @@ extends Node
 enum ITEM_TYPE {
 	PICKAXE = 0, 
 	TORCH = 1, 
-	FLUTE = 2
+	FLUTE = 2,
+	NOTHING = 3
 }
 enum BREAKWALL_TYPE {WALL, RUBBLE}
 enum CAMERA_STATE {CENTER, MOVING}

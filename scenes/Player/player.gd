@@ -6,6 +6,7 @@ var last_direction = Vector2.RIGHT
 var animated_sprite: AnimatedSprite2D
 var audio_player: AudioStreamPlayer
 var interaction_area: Area2D
+var inventory_visible = false
 
 var pickaxe_sound = preload("res://assets/sfx/pickaxe.wav")
 var breakwall_sound = preload("res://assets/sfx/breakwall.wav")
@@ -14,6 +15,8 @@ func _ready():
 	animated_sprite = $AnimatedSprite2D
 	audio_player = $AudioStreamPlayer
 	interaction_area = $InteractionArea
+	
+	$InventoryDisplay/Timer.timeout.connect(hide_inventory)
 	add_to_group("Player")
 
 func _physics_process(_delta):
@@ -22,7 +25,6 @@ func _physics_process(_delta):
 
 func use_pickaxe():	
 	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
-		print('PICKAXING')
 		play_sound(pickaxe_sound)
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
@@ -32,7 +34,6 @@ func use_pickaxe():
 
 func use_torch():
 	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
-		print('TORCHING')
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('Fireplace')):
@@ -40,7 +41,6 @@ func use_torch():
 				
 func use_flute():
 	if Global.items_received.has(Enums.ITEM_TYPE.FLUTE):
-		print('FLUTING')
 		Global.camera_state = (Global.camera_state + 1) as Enums.CAMERA_STATE
 		if Global.camera_state == Enums.CAMERA_STATE.size():
 			Global.camera_state = 0 as Enums.CAMERA_STATE
@@ -52,11 +52,48 @@ func use_flute():
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
 			Global.camera.position_smoothing_enabled = false
 			
+			
+func show_inventory():
+	if Global.selected_item != Enums.ITEM_TYPE.NOTHING:	
+		if inventory_visible == false:
+			inventory_visible = true
+			$InventoryDisplay/Base.modulate = Color(1,1,1,1)
+			for child in $InventoryDisplay.get_children().filter(func(node): return node.has_meta("item_type_enum")):
+				if child.get_meta('item_type_enum') == Global.selected_item:
+					child.modulate = Color(1,1,1,1)		
+		else:
+			for child in $InventoryDisplay.get_children().filter(func(node): return node.has_meta("item_type_enum")):
+				if child.get_meta('item_type_enum') == Global.selected_item:
+					child.modulate = Color(1,1,1,0)
+				
+			var current_item_index = Global.items_received.find(Global.selected_item)
+			var is_last_item = Global.items_received.size() == current_item_index + 1
+			if is_last_item:
+				Global.selected_item = Global.items_received[0]
+			else:
+				Global.selected_item = Global.items_received[current_item_index + 1]
+				
+			for child in $InventoryDisplay.get_children().filter(func(node): return node.has_meta("item_type_enum")):
+				if child.get_meta('item_type_enum') == Global.selected_item:
+					child.modulate = Color(1,1,1,1)		
+		
+		$InventoryDisplay/Timer.start(2)
+		
+func hide_inventory():
+	$InventoryDisplay/Timer.stop()
+	for child in $InventoryDisplay.get_children():
+		if child is TileMap:
+			child.modulate = Color(1,1,1,0)	
+	inventory_visible = false
+	
 func _input(event):
 	if event.is_action_pressed('ui_select'):
 		use_pickaxe()
 		use_torch()
 		use_flute()
+		
+	if event.is_action_pressed('ui_focus_next'):
+		show_inventory()
 		
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		if event.keycode == KEY_Z:

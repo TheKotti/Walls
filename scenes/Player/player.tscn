@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cr7hhlh65eliq"]
+[gd_scene load_steps=28 format=3 uid="uid://cr7hhlh65eliq"]
 
 [ext_resource type="Script" path="res://scenes/Player/player.gd" id="1_0t43w"]
 [ext_resource type="Texture2D" uid="uid://l8ol1o128puq" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle D.png" id="2_bu7n4"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cybufqr8jqmte" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle U.png" id="5_f2u11"]
 [ext_resource type="Texture2D" uid="uid://bafx2776k0p1c" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk D.png" id="6_lr5es"]
 [ext_resource type="Texture2D" uid="uid://c1n586yn75bwe" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk R.png" id="7_8spay"]
+[ext_resource type="TileSet" uid="uid://65a5gmdm4qj2" path="res://items.tres" id="8_jsvtu"]
 [ext_resource type="Texture2D" uid="uid://4sw56jawkqk7" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk U.png" id="8_nayty"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urrla"]
@@ -192,3 +193,49 @@ shape = SubResource("CircleShape2D_he3ls")
 occluder = SubResource("OccluderPolygon2D_de3et")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="InventoryDisplay" type="Node2D" parent="."]
+position = Vector2(0, -16.715)
+scale = Vector2(0.4, 0.4)
+
+[node name="Pickaxe" type="TileMap" parent="InventoryDisplay"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+position = Vector2(1, -2)
+scale = Vector2(2, 2)
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 65541, 13)
+metadata/item_type_enum = 0
+
+[node name="Torch" type="TileMap" parent="InventoryDisplay"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+position = Vector2(-1, -1)
+scale = Vector2(2, 2)
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 131076, 17)
+metadata/item_type_enum = 1
+
+[node name="Flute" type="TileMap" parent="InventoryDisplay"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+position = Vector2(1, 0)
+scale = Vector2(2, 2)
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 1245189, 15)
+metadata/item_type_enum = 2
+
+[node name="Base" type="TileMap" parent="InventoryDisplay"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+position = Vector2(1, 0)
+scale = Vector2(3, 3)
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 1179653, 1)
+metadata/item_type_enum = 2
+
+[node name="Timer" type="Timer" parent="InventoryDisplay"]
