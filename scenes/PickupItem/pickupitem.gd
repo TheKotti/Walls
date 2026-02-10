@@ -20,4 +20,6 @@ func _process(_delta):
 func _on_body_entered(body):
 	if body.is_in_group('Player'):
 		Global.items_received.append(item_type)
+		if Global.selected_item == Enums.ITEM_TYPE.NOTHING:
+			Global.selected_item = item_type
 		self.queue_free()
