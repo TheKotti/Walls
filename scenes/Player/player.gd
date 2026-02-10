@@ -88,9 +88,12 @@ func hide_inventory():
 	
 func _input(event):
 	if event.is_action_pressed('ui_select'):
-		use_pickaxe()
-		use_torch()
-		use_flute()
+		if Global.selected_item == Enums.ITEM_TYPE.PICKAXE:
+			use_pickaxe()
+		if Global.selected_item == Enums.ITEM_TYPE.TORCH:
+			use_torch()
+		if Global.selected_item == Enums.ITEM_TYPE.FLUTE:
+			use_flute()
 		
 	if event.is_action_pressed('ui_focus_next'):
 		show_inventory()
