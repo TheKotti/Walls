@@ -27,7 +27,35 @@ func _physics_process(_delta):
 		move_and_slide()
 
 func use_pickaxe():	
-	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
+	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE) or true:
+		play_attack_animation()
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.set_trans(Tween.TRANS_EXPO)
+			
+		if last_direction.x != 0:
+			if last_direction.x < 0:
+				$InteractionArea/UsedItems/Pickaxe.scale.x = -1
+				$InteractionArea/UsedItems/Pickaxe.rotation_degrees = 25
+				$InteractionArea/UsedItems/Pickaxe.position.y = 8
+				tween.tween_property($InteractionArea/UsedItems/Pickaxe, "rotation_degrees", -45, 0.2)
+			else:
+				$InteractionArea/UsedItems/Pickaxe.scale.x = 1
+				$InteractionArea/UsedItems/Pickaxe.rotation_degrees = -25
+				$InteractionArea/UsedItems/Pickaxe.position.y = 8
+				tween.tween_property($InteractionArea/UsedItems/Pickaxe, "rotation_degrees", 45, 0.2)
+		elif last_direction.y < 0:
+			$InteractionArea/UsedItems/Pickaxe.scale.x = -1
+			$InteractionArea/UsedItems/Pickaxe.rotation_degrees = 100
+			$InteractionArea/UsedItems/Pickaxe.position.y = 0
+			tween.tween_property($InteractionArea/UsedItems/Pickaxe, "rotation_degrees", 0, 0.2)
+		elif last_direction.y > 0:
+			$InteractionArea/UsedItems/Pickaxe.scale.x = 1
+			$InteractionArea/UsedItems/Pickaxe.rotation_degrees = 115
+			$InteractionArea/UsedItems/Pickaxe.position.y = 0
+			tween.tween_property($InteractionArea/UsedItems/Pickaxe, "rotation_degrees", 180, 0.2)
+		
+		$InteractionArea/UsedItems/Pickaxe.visible = true
 		play_sound(pickaxe_sound)
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
@@ -91,7 +119,6 @@ func hide_inventory():
 func _input(event):
 	# Space to use selected item
 	if event.is_action_pressed('ui_select'):
-		play_attack_animation()
 		if Global.selected_item == Enums.ITEM_TYPE.PICKAXE:
 			use_pickaxe()
 		if Global.selected_item == Enums.ITEM_TYPE.TORCH:
@@ -102,6 +129,15 @@ func _input(event):
 	# Tab to show and toggle items
 	if event.is_action_pressed('ui_focus_next'):
 		show_inventory()
+	
+	# For debugging
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		if event.keycode == KEY_Z:
+			use_pickaxe()
+		elif event.keycode == KEY_X:
+			use_torch()
+		elif event.keycode == KEY_C:
+			use_flute()
 		
 func play_attack_animation():
 	is_attacking = true
@@ -117,6 +153,9 @@ func play_attack_animation():
 	animated_sprite.flip_h = last_direction.x < 0
 	
 func on_attack_animation_end():
+	for child in $InteractionArea/UsedItems.get_children():
+		if child is TileMap:
+			child.visible = false	
 	is_attacking = false
 
 func update_animation():

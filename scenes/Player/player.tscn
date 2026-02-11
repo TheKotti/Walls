@@ -259,6 +259,33 @@ position = Vector2(0, 11)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("CircleShape2D_he3ls")
 
+[node name="UsedItems" type="Node2D" parent="InteractionArea"]
+scale = Vector2(0.485, 0.485)
+
+[node name="Pickaxe" type="TileMap" parent="InteractionArea/UsedItems"]
+visible = false
+texture_filter = 1
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 65541, 13)
+metadata/item_type_enum = 0
+
+[node name="Torch" type="TileMap" parent="InteractionArea/UsedItems"]
+visible = false
+texture_filter = 1
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 131076, 17)
+metadata/item_type_enum = 1
+
+[node name="Flute" type="TileMap" parent="InteractionArea/UsedItems"]
+visible = false
+texture_filter = 1
+tile_set = ExtResource("8_jsvtu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 1245189, 15)
+metadata/item_type_enum = 2
+
 [node name="CameraMoverArea" type="Area2D" parent="."]
 scale = Vector2(0.075, 0.075)
 
