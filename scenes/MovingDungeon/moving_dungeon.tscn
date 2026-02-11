@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://bccwhdfl1ifpj"]
+[gd_scene load_steps=12 format=3 uid="uid://bccwhdfl1ifpj"]
 
 [ext_resource type="Script" path="res://scenes/MovingDungeon/moving_dungeon.gd" id="1_t215w"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_37vdb"]
 [ext_resource type="Script" path="res://scenes/Room/Room.gd" id="3_v6n37"]
 [ext_resource type="PackedScene" uid="uid://cb41ryi1a1a7t" path="res://scenes/Fireplace/fireplace.tscn" id="5_omsdy"]
+[ext_resource type="Texture2D" uid="uid://vunvmakclycd" path="res://assets/pkl_lite_keys_1_oneplus_other_tab.png" id="6_g3lhq"]
 [ext_resource type="PackedScene" uid="uid://bh4r7lc7qdoml" path="res://scenes/PickupItem/pickupitem.tscn" id="6_syckm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvkhu"]
@@ -118,5 +119,9 @@ shape = SubResource("RectangleShape2D_i66gn")
 [node name="PickupItem" parent="." instance=ExtResource("6_syckm")]
 position = Vector2(960, 240)
 item_type = 1
+
+[node name="PklLiteKeys1OneplusOtherTab" type="Sprite2D" parent="."]
+position = Vector2(727, 237)
+texture = ExtResource("6_g3lhq")
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]

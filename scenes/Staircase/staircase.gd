@@ -86,9 +86,12 @@ func _on_level_6_exit_body_entered(body):
 	if body.is_in_group('Player') && floor_number == 6:
 		print('6->7')
 		floor_number = 7
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
 		$Level6/TileMap.set_layer_enabled(0, false)
+		
 
 
 func _on_level_7_exit_body_entered(body):
 	if body.is_in_group('Player') && floor_number == 8:
-		get_tree().change_scene_to_file("res://Levels/MixedDungeonLevel/mixed_dungeon_level.tscn")
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
+		get_tree().change_scene_to_file("res://Levels/DesertLevel/desert_level.tscn")
