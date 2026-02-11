@@ -25,7 +25,7 @@ var music = preload("res://assets/sfx/indreams.mp3")
 
 func _ready():
 	# Lower all volume
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -30)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -20)
 	add_child(music_player)
 	music_player.stream = music
 	music_player.play()
