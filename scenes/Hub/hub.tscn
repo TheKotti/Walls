@@ -1,7 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://b2h1v7xrjg4k6"]
+[gd_scene load_steps=7 format=3 uid="uid://b2h1v7xrjg4k6"]
 
 [ext_resource type="Script" path="res://scenes/Hub/hub.gd" id="1_0l6lg"]
-[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_ar428"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_qpmw4"]
 [ext_resource type="Script" path="res://scenes/Room/Room.gd" id="4_c040i"]
 
@@ -16,11 +15,6 @@ size = Vector2(1264, 944)
 
 [node name="Hub" type="Node2D"]
 script = ExtResource("1_0l6lg")
-
-[node name="Smallsquare" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(320, 240)
-texture = ExtResource("2_ar428")
 
 [node name="TileMap" type="TileMap" parent="."]
 texture_filter = 1

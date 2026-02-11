@@ -1,7 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://35qikvyvwwr1"]
+[gd_scene load_steps=5 format=3 uid="uid://35qikvyvwwr1"]
 
 [ext_resource type="Script" path="res://scenes/Staircase/staircase.gd" id="1_4vygb"]
-[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_kbp6t"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_owuhx"]
 [ext_resource type="PackedScene" uid="uid://denrdhtycg2yh" path="res://scenes/WrapContainer/wrap_container_fucky.tscn" id="4_xx0ta"]
 
@@ -10,11 +9,6 @@ size = Vector2(28, 16)
 
 [node name="Staircase" type="Node2D"]
 script = ExtResource("1_4vygb")
-
-[node name="Smallsquare" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(320, 240)
-texture = ExtResource("2_kbp6t")
 
 [node name="Level7" type="Node2D" parent="."]
 visible = false

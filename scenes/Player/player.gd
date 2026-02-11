@@ -93,6 +93,7 @@ func use_torch():
 			$InteractionArea/UsedItems/Torch.position.y = 0
 			tween.tween_property($InteractionArea/UsedItems/Torch, "rotation_degrees", 180, 0.2)
 		
+		play_sound(pickaxe_sound)
 		$InteractionArea/UsedItems/Torch.visible = true
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:

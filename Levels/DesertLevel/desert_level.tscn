@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dy7cyseaf8jck"]
+[gd_scene load_steps=6 format=3 uid="uid://dy7cyseaf8jck"]
 
 [ext_resource type="Script" path="res://Levels/DesertLevel/desert_level.gd" id="1_1oory"]
 [ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_jsylo"]
 [ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="3_bpkxi"]
 [ext_resource type="PackedScene" uid="uid://dsg3wh2yu350k" path="res://scenes/Desert/desert.tscn" id="4_f7rrl"]
-[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="5_drf26"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="6_iiqxq"]
 
 [node name="DesertLevel" type="Node2D"]
@@ -28,11 +27,6 @@ z_index = 1
 position = Vector2(320, 240)
 
 [node name="Level" parent="SubViewportContainer/SubViewport" instance=ExtResource("4_f7rrl")]
-
-[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
-visible = false
-texture = ExtResource("5_drf26")
-centered = false
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
 limit_left = 0

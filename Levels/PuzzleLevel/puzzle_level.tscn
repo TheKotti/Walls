@@ -1,9 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://pls6vpdpc7oe"]
+[gd_scene load_steps=8 format=3 uid="uid://pls6vpdpc7oe"]
 
 [ext_resource type="Script" path="res://Levels/PuzzleLevel/puzzle_level.gd" id="1_5yh23"]
 [ext_resource type="Script" path="res://scenes/Main/SubViewport.gd" id="2_50x4q"]
 [ext_resource type="PackedScene" uid="uid://cr7hhlh65eliq" path="res://scenes/Player/player.tscn" id="2_ct0kv"]
-[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="4_bcbc7"]
 [ext_resource type="Script" path="res://scenes/Main/Camera2D.gd" id="5_j2e48"]
 [ext_resource type="PackedScene" uid="uid://d26vocycan8a8" path="res://scenes/Puzzle/Puzzle.tscn" id="5_qhglo"]
 [ext_resource type="PackedScene" uid="uid://df03h0yi6goxi" path="res://scenes/WrapContainer/wrap_container.tscn" id="6_j17i4"]
@@ -29,11 +28,6 @@ script = ExtResource("2_50x4q")
 unique_name_in_owner = true
 z_index = 1
 position = Vector2(320, 240)
-
-[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
-visible = false
-texture = ExtResource("4_bcbc7")
-centered = false
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
 limit_left = 0

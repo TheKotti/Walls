@@ -1,5 +1,8 @@
 extends Node2D
 
+var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var breakwall_sound = preload("res://assets/sfx/breakwall.wav")
+
 var area = 1
 
 var fireplace1
@@ -7,6 +10,8 @@ var fireplace2
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	add_child(audio_player)
+	
 	fireplace1 = $Half2/Fireplace
 	fireplace2 = $Half2/Fireplace2
 	
@@ -29,7 +34,12 @@ func check_fires():
 	var wall = $Half2/HiddenWall
 	if wall != null && fireplace1.is_lit && fireplace2.is_lit:
 		print('FIRE!')
+		play_sound(breakwall_sound)
 		wall.queue_free()
+		
+func play_sound(sound):
+	audio_player.stream = sound
+	audio_player.play()
 
 func _on_bottom_half_body_entered(body):
 	if body.is_in_group('Player') && area == 1:

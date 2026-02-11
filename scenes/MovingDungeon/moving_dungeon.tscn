@@ -1,7 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://bccwhdfl1ifpj"]
+[gd_scene load_steps=11 format=3 uid="uid://bccwhdfl1ifpj"]
 
 [ext_resource type="Script" path="res://scenes/MovingDungeon/moving_dungeon.gd" id="1_t215w"]
-[ext_resource type="Texture2D" uid="uid://dycyqs1n0idlw" path="res://assets/smallsquare.png" id="2_4ilin"]
 [ext_resource type="TileSet" uid="uid://day3ne35bobu6" path="res://assets/dungeon.tres" id="3_37vdb"]
 [ext_resource type="Script" path="res://scenes/Room/Room.gd" id="3_v6n37"]
 [ext_resource type="PackedScene" uid="uid://cb41ryi1a1a7t" path="res://scenes/Fireplace/fireplace.tscn" id="5_omsdy"]
@@ -56,11 +55,6 @@ position = Vector2(-416, 240)
 
 [node name="Fireplace2" parent="Half2" instance=ExtResource("5_omsdy")]
 position = Vector2(-224, 240)
-
-[node name="Smallsquare" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(320, 240)
-texture = ExtResource("2_4ilin")
 
 [node name="Room1" type="Area2D" parent="."]
 script = ExtResource("3_v6n37")
