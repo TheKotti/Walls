@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const BASE_SPEED = 350.0
+const BASE_SPEED = 250.0
 
 var last_direction = Vector2.RIGHT
 var animated_sprite: AnimatedSprite2D
