@@ -1,13 +1,52 @@
-[gd_scene load_steps=28 format=3 uid="uid://cr7hhlh65eliq"]
+[gd_scene load_steps=40 format=3 uid="uid://cr7hhlh65eliq"]
 
 [ext_resource type="Script" path="res://scenes/Player/player.gd" id="1_0t43w"]
 [ext_resource type="Texture2D" uid="uid://l8ol1o128puq" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle D.png" id="2_bu7n4"]
+[ext_resource type="Texture2D" uid="uid://c6ie0p1ypxtyv" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Attack D.png" id="2_crcva"]
+[ext_resource type="Texture2D" uid="uid://da1i4k2evfvxe" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Attack R.png" id="3_hajol"]
+[ext_resource type="Texture2D" uid="uid://dxdxv8tm4k3re" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Attack U.png" id="4_4emch"]
 [ext_resource type="Texture2D" uid="uid://n50jkk8t62fs" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle R.png" id="4_gytlg"]
 [ext_resource type="Texture2D" uid="uid://cybufqr8jqmte" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Idle U.png" id="5_f2u11"]
 [ext_resource type="Texture2D" uid="uid://bafx2776k0p1c" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk D.png" id="6_lr5es"]
 [ext_resource type="Texture2D" uid="uid://c1n586yn75bwe" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk R.png" id="7_8spay"]
 [ext_resource type="TileSet" uid="uid://65a5gmdm4qj2" path="res://items.tres" id="8_jsvtu"]
 [ext_resource type="Texture2D" uid="uid://4sw56jawkqk7" path="res://assets/sorcerer/ENEMIES1bit_Sorcerer Walk U.png" id="8_nayty"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk6lo"]
+atlas = ExtResource("2_crcva")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd02k"]
+atlas = ExtResource("2_crcva")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etpjb"]
+atlas = ExtResource("2_crcva")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1b5mr"]
+atlas = ExtResource("3_hajol")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grxjr"]
+atlas = ExtResource("3_hajol")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j75y8"]
+atlas = ExtResource("3_hajol")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn6gr"]
+atlas = ExtResource("4_4emch")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj67x"]
+atlas = ExtResource("4_4emch")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uehjb"]
+atlas = ExtResource("4_4emch")
+region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urrla"]
 atlas = ExtResource("2_bu7n4")
@@ -71,9 +110,46 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u8tba"]
 animations = [{
-"frames": [],
-"loop": true,
-"name": &"hold_up_item",
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hk6lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sd02k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etpjb")
+}],
+"loop": false,
+"name": &"attack_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1b5mr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grxjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j75y8")
+}],
+"loop": false,
+"name": &"attack_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn6gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj67x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uehjb")
+}],
+"loop": false,
+"name": &"attack_up",
 "speed": 5.0
 }, {
 "frames": [{
@@ -169,7 +245,7 @@ script = ExtResource("1_0t43w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_u8tba")
-animation = &"walk_down"
+animation = &"attack_down"
 autoplay = "idle_down"
 speed_scale = 2.0
 

@@ -7,6 +7,7 @@ var animated_sprite: AnimatedSprite2D
 var audio_player: AudioStreamPlayer
 var interaction_area: Area2D
 var inventory_visible = false
+var is_attacking = false
 
 var pickaxe_sound = preload("res://assets/sfx/pickaxe.wav")
 var breakwall_sound = preload("res://assets/sfx/breakwall.wav")
@@ -17,11 +18,13 @@ func _ready():
 	interaction_area = $InteractionArea
 	
 	$InventoryDisplay/Timer.timeout.connect(hide_inventory)
+	$AnimatedSprite2D.animation_finished.connect(on_attack_animation_end)
 	add_to_group("Player")
 
 func _physics_process(_delta):
-	update_animation()
-	move_and_slide()
+	if is_attacking == false:
+		update_animation()
+		move_and_slide()
 
 func use_pickaxe():	
 	if Global.items_received.has(Enums.ITEM_TYPE.PICKAXE):
@@ -50,8 +53,7 @@ func use_flute():
 			Global.camera.position_smoothing_enabled = true
 			Global.current_room_position = Vector2(Global.camera.limit_left, Global.camera.limit_top)
 		elif Global.camera_state == Enums.CAMERA_STATE.MOVING:
-			Global.camera.position_smoothing_enabled = false
-			
+			Global.camera.position_smoothing_enabled = false		
 			
 func show_inventory():
 	if Global.selected_item != Enums.ITEM_TYPE.NOTHING:	
@@ -87,7 +89,9 @@ func hide_inventory():
 	inventory_visible = false
 	
 func _input(event):
+	# Space to use selected item
 	if event.is_action_pressed('ui_select'):
+		play_attack_animation()
 		if Global.selected_item == Enums.ITEM_TYPE.PICKAXE:
 			use_pickaxe()
 		if Global.selected_item == Enums.ITEM_TYPE.TORCH:
@@ -95,16 +99,25 @@ func _input(event):
 		if Global.selected_item == Enums.ITEM_TYPE.FLUTE:
 			use_flute()
 		
+	# Tab to show and toggle items
 	if event.is_action_pressed('ui_focus_next'):
 		show_inventory()
 		
-	if event is InputEventKey and event.is_pressed() and not event.is_echo():
-		if event.keycode == KEY_Z:
-			use_pickaxe()
-		elif event.keycode == KEY_X:
-			use_torch()
-		elif event.keycode == KEY_C:
-			use_flute()
+func play_attack_animation():
+	is_attacking = true
+	
+	if last_direction.x != 0:
+		animated_sprite.play("attack_right")
+	elif last_direction.y < 0:
+		animated_sprite.play("attack_up")
+	elif last_direction.y > 0:
+		animated_sprite.play("attack_down")
+	
+	# Flip right facing sprite to left if needed		
+	animated_sprite.flip_h = last_direction.x < 0
+	
+func on_attack_animation_end():
+	is_attacking = false
 
 func update_animation():
 	#print(self.name + ' ' + JSON.stringify(self.position))
