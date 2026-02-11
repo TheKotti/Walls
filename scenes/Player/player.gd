@@ -57,6 +57,7 @@ func use_pickaxe():
 		
 		$InteractionArea/UsedItems/Pickaxe.visible = true
 		play_sound(pickaxe_sound)
+		
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('BreakArea')):
@@ -64,7 +65,35 @@ func use_pickaxe():
 				play_sound(breakwall_sound)
 
 func use_torch():
-	if Global.items_received.has(Enums.ITEM_TYPE.TORCH):
+	if Global.items_received.has(Enums.ITEM_TYPE.TORCH) or true:
+		play_attack_animation()
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.set_trans(Tween.TRANS_EXPO)
+			
+		if last_direction.x != 0:
+			if last_direction.x < 0:
+				$InteractionArea/UsedItems/Torch.scale.x = -1
+				$InteractionArea/UsedItems/Torch.rotation_degrees = 25
+				$InteractionArea/UsedItems/Torch.position.y = 8
+				tween.tween_property($InteractionArea/UsedItems/Torch, "rotation_degrees", -45, 0.2)
+			else:
+				$InteractionArea/UsedItems/Torch.scale.x = 1
+				$InteractionArea/UsedItems/Torch.rotation_degrees = -25
+				$InteractionArea/UsedItems/Torch.position.y = 8
+				tween.tween_property($InteractionArea/UsedItems/Torch, "rotation_degrees", 45, 0.2)
+		elif last_direction.y < 0:
+			$InteractionArea/UsedItems/Torch.scale.x = -1
+			$InteractionArea/UsedItems/Torch.rotation_degrees = 100
+			$InteractionArea/UsedItems/Torch.position.y = 0
+			tween.tween_property($InteractionArea/UsedItems/Torch, "rotation_degrees", 0, 0.2)
+		elif last_direction.y > 0:
+			$InteractionArea/UsedItems/Torch.scale.x = 1
+			$InteractionArea/UsedItems/Torch.rotation_degrees = 115
+			$InteractionArea/UsedItems/Torch.position.y = 0
+			tween.tween_property($InteractionArea/UsedItems/Torch, "rotation_degrees", 180, 0.2)
+		
+		$InteractionArea/UsedItems/Torch.visible = true
 		var areas = interaction_area.get_overlapping_areas()
 		for area in areas:
 			if (area.is_in_group('Fireplace')):
@@ -153,10 +182,12 @@ func play_attack_animation():
 	animated_sprite.flip_h = last_direction.x < 0
 	
 func on_attack_animation_end():
-	for child in $InteractionArea/UsedItems.get_children():
-		if child is TileMap:
-			child.visible = false	
-	is_attacking = false
+	if is_attacking:
+		for child in $InteractionArea/UsedItems.get_children():
+			if child is TileMap:
+
+				child.visible = false
+		is_attacking = false
 
 func update_animation():
 	#print(self.name + ' ' + JSON.stringify(self.position))
