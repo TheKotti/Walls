@@ -27,12 +27,16 @@ func _ready():
 	# Lower all volume
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -20)
 	add_child(music_player)
+	music_player.finished.connect(play_music)
 	music_player.stream = music
 	music_player.play()
 		
 	# Transparency:
 	# Project settings -> Window/Advanced -> Transparency + per pixel transparency + borderless
 	get_viewport().transparent_bg = true
+	
+func play_music():
+	music_player.play()
 
 func _input(event):
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
