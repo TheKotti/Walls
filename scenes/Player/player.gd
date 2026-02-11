@@ -148,7 +148,7 @@ func hide_inventory():
 	
 func _input(event):
 	# Space to use selected item
-	if event.is_action_pressed('ui_select'):
+	if event.is_action_pressed('shift'):
 		if Global.selected_item == Enums.ITEM_TYPE.PICKAXE:
 			use_pickaxe()
 		if Global.selected_item == Enums.ITEM_TYPE.TORCH:
@@ -157,7 +157,7 @@ func _input(event):
 			use_flute()
 		
 	# Tab to show and toggle items
-	if event.is_action_pressed('ui_focus_next'):
+	if event.is_action_pressed('tab'):
 		show_inventory()
 	
 	# For debugging
