@@ -121,7 +121,9 @@ position = Vector2(960, 240)
 item_type = 1
 
 [node name="PklLiteKeys1OneplusOtherTab" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.588235)
 position = Vector2(727, 237)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("6_g3lhq")
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]

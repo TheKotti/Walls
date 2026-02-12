@@ -90,7 +90,9 @@ position = Vector2(160, 224)
 position = Vector2(480, 224)
 
 [node name="PklLiteKeys1OneplusOtherShift" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.588235)
 position = Vector2(-335, 879)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("8_egfxx")
 
 [connection signal="body_entered" from="LadderDown" to="." method="_on_ladder_down_body_entered"]

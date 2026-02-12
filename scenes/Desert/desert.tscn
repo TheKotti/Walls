@@ -416,20 +416,27 @@ script = ExtResource("4_riwss")
 position = Vector2(320, 240)
 shape = SubResource("RectangleShape2D_1kdfb")
 
-[node name="PklLiteKeys0OneArrowDown" type="Sprite2D" parent="."]
-position = Vector2(327, 400)
+[node name="Arrows" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.588235)
+
+[node name="PklLiteKeys0OneArrowDown" type="Sprite2D" parent="Arrows"]
+position = Vector2(325, 400)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("4_5ocwf")
 
-[node name="PklLiteKeys0OneArrowLeft" type="Sprite2D" parent="."]
-position = Vector2(311, 400)
+[node name="PklLiteKeys0OneArrowLeft" type="Sprite2D" parent="Arrows"]
+position = Vector2(285, 400)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("5_27x2k")
 
-[node name="PklLiteKeys0OneArrowRight" type="Sprite2D" parent="."]
-position = Vector2(343, 400)
+[node name="PklLiteKeys0OneArrowRight" type="Sprite2D" parent="Arrows"]
+position = Vector2(365, 400)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("6_67i50")
 
-[node name="PklLiteKeys0OneArrowUp" type="Sprite2D" parent="."]
-position = Vector2(327, 385)
+[node name="PklLiteKeys0OneArrowUp" type="Sprite2D" parent="Arrows"]
+position = Vector2(325, 360)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("7_be545")
 
 [connection signal="body_entered" from="DungeonEntrance" to="." method="_on_dungeon_entrance_body_entered"]
