@@ -191,7 +191,6 @@ func on_attack_animation_end():
 		is_attacking = false
 
 func update_animation():
-	#print(self.name + ' ' + JSON.stringify(self.position))
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down").normalized()

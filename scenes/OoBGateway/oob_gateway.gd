@@ -13,14 +13,12 @@ func _ready():
 
 func on_world_exited(area):
 	if area.name == 'CameraMoverArea' && Global.is_inbounds:
-		print('going out')
 		Global.is_inbounds = false
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
 		Events.world_exited.emit()
 
 func on_world_entered(area):
 	if area.name == 'CameraMoverArea' && !Global.is_inbounds:
-		print('coming in')
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
 		Global.is_inbounds = true
 		Events.world_entered.emit()

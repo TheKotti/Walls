@@ -11,7 +11,6 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	#print(Global.last_room)
 	pass
 
 # Normal behaviour, screen stays still
@@ -39,10 +38,6 @@ func move_camera_window(target_room, main_node):
 	viewport.size = room_size + Vector2(Global.room_margin * 2, Global.room_margin * 2)
 	
 	var target_pos = target_room.position + Global.magic_vector + Global.current_room_position
-	
-	print("target_room.position: ",target_room.position)
-	print("Global.current_room_position: ", Global.current_room_position)
-	print("target_pos: ", target_pos)
 	
 	var tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)

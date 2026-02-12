@@ -30,10 +30,8 @@ func _process(_delta):
 	pass
 	
 func check_fires():
-	print('fire?')
 	var wall = $Half2/HiddenWall
 	if wall != null && fireplace1.is_lit && fireplace2.is_lit:
-		print('FIRE!')
 		play_sound(breakwall_sound)
 		wall.queue_free()
 		
@@ -43,14 +41,12 @@ func play_sound(sound):
 
 func _on_bottom_half_body_entered(body):
 	if body.is_in_group('Player') && area == 1:
-		print('top->bottom')
 		area = 2
 		$Half1.scale = Vector2(0,0)
 		$Half2.scale = Vector2(1,1)
 		
 func _on_top_half_body_entered(body):
 	if body.is_in_group('Player') && area == 2:
-		print('bottom->top')
 		area = 1
 		$Half2.scale = Vector2(0,0)
 		$Half1.scale = Vector2(1,1)

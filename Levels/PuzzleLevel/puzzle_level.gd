@@ -55,7 +55,6 @@ func handle_wrap(direction):
 	if direction != correct_sequence[correct_counter]:
 		correct_counter = 0
 		wrap_counter = wrap_counter + 1
-		print("NOPE")
 		if wrap_counter >= 3:
 			wrap_counter = 0
 			temp_dungeon.scale = Vector2(1,1)
@@ -63,14 +62,12 @@ func handle_wrap(direction):
 	
 	# Sequence successful
 	if direction == correct_sequence[correct_counter]:
-		print("correct", direction, correct_counter)
 		correct_counter = correct_counter + 1
 		wrap_counter = wrap_counter + 1
 		if correct_counter == correct_sequence.size():
 			correct_counter = 0
 			temp_reverse_dungeon.scale = Vector2(1,1)
 			%ReverseWorld.scale = Vector2(1,1)
-			print("YOUR WINNER")
 
 func handle_world_exit():
 	# Move player to main node
