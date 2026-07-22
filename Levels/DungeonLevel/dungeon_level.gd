@@ -36,10 +36,11 @@ func handle_room_change(area):
 	last_room = area
 
 func handle_world_exit():
-	# Move player to main node
-	player.call_deferred("reparent", self)
-	player.global_position += Global.magic_vector - last_room.position
-	
+	# Move player to main node. Reparent and reposition must happen together in
+	# a single deferred call so the position adjustment runs *after* the reparent
+	# (in the new parent's frame), not racing the deferred reparent from the old one.
+	call_deferred("move_player_out_of_bounds")
+
 	# Create temporary duplicate dungeon and move it to main
 	var oob_dungeon = dungeon.duplicate()
 	oob_dungeon.global_position += (Global.magic_vector - last_room.position)
@@ -58,6 +59,14 @@ func handle_world_enter():
 	# Delete temporary fake dungeon
 	temp_dungeon.queue_free()
 
-	# Move player to subviewport
-	player.call_deferred("reparent", subviewport)
+	# Move player back to the subviewport (see move_player_out_of_bounds for
+	# why the reparent and reposition are bundled into one deferred call).
+	call_deferred("move_player_in_bounds")
+
+func move_player_out_of_bounds():
+	player.reparent(self)
+	player.global_position += Global.magic_vector - last_room.position
+
+func move_player_in_bounds():
+	player.reparent(subviewport)
 	player.global_position -= Global.magic_vector - last_room.position
