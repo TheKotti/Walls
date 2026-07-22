@@ -93,9 +93,15 @@ func handle_world_exit():
 		Global.dungeon_revealed = true
 
 func handle_world_enter():
-	# Delete temporary fake dungeon
-	temp_dungeon.queue_free()
-	temp_reverse_dungeon.queue_free()
+	# Delete temporary fake dungeons. Guard against a world_entered firing without
+	# a prior world_exited (e.g. stale Global.is_inbounds across a scene change),
+	# which would otherwise dereference a null temp dungeon.
+	if temp_dungeon:
+		temp_dungeon.queue_free()
+		temp_dungeon = null
+	if temp_reverse_dungeon:
+		temp_reverse_dungeon.queue_free()
+		temp_reverse_dungeon = null
 
 	# Move player to subviewport
 	player.call_deferred("reparent", subviewport)
