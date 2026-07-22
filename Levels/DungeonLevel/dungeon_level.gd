@@ -55,8 +55,12 @@ func handle_world_exit():
 		subviewport.disable_mouse_passthrough()
 
 func handle_world_enter():
-	# Delete temporary fake dungeon
-	temp_dungeon.queue_free()
+	# Delete temporary fake dungeon. Guard against a world_entered firing without
+	# a prior world_exited (e.g. stale Global.is_inbounds across a scene change),
+	# which would otherwise dereference a null temp_dungeon.
+	if temp_dungeon:
+		temp_dungeon.queue_free()
+		temp_dungeon = null
 
 	# Move player to subviewport
 	player.call_deferred("reparent", subviewport)
