@@ -14,8 +14,14 @@ func disable_mouse_passthrough():
 
 func get_viewport_corners():
 	var rect = self.get_visible_rect()
-	var xpos = 640 # Centered X position of the frame
-	var ypos = 300 # Centered Y position of the frame
+
+	# Derive the frame's on-screen top-left from the SubViewportContainer's
+	# actual position instead of a fixed constant, so the passthrough region
+	# follows the window when move_camera_window tweens/resizes it.
+	var container = get_parent()
+	var origin = container.global_position if container is Control else Vector2(640, 300)
+	var xpos = origin.x # Top-left X position of the frame
+	var ypos = origin.y # Top-left Y position of the frame
 	var width = rect.size.x
 	var height = rect.size.y
 	var viewport_size_multiplier = self.get_screen_transform().get_scale()
